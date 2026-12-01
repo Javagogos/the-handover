@@ -16,7 +16,7 @@
 | Sharing a guide with a sitter's own device | **Not built** |
 | Live AI | Worked in three runs, but **not tried since the latest restyle** |
 | App | On Claude, private unless the product owner shares it |
-| Product page | Public at https://javagogos.github.io/the-handover/. Still in the earlier green style. Its button works only for people who have access to the app |
+| Product page | Public at https://javagogos.github.io/the-handover/. Its button works only for people who have access to the app |
 | Three-person sitter check | **Not done** |
 
 ## 1. The idea

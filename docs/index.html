@@ -5,81 +5,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Handover</title>
 <meta name="description" content="Turn your cat and home notes into a guide clear enough for your sitter to follow without texting you.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@600;700&display=swap">
 <style>
-/* Same colours and type as the app. One column; the house sits beside the opening on wide screens. Light only, by choice */
-:root{color-scheme:light;--bg:#F7F5EF;--card:#FCFBF8;--sage:#DFE7DC;--fg:#252A27;--muted:#515A54;--line:#78837B;--edge:#D5DACF;--ink:#284B40;--on-ink:#F7F5EF;--peach:#EBC3A7;
---body:"DM Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
+/* Same look as the app: white rounded cards on pale grey, serif headings, violet actions. Light only, by choice */
+:root{color-scheme:light;--bg:#eff1f5;--card:#fff;--fg:#17181f;--muted:#565b6b;--ink:#5546b8;--on-ink:#fff;--lav:#e6e3fb;--peach:#ffd9bb;--mint:#d3f1e1;--black:#111217;
+--body:"Inter",system-ui,sans-serif;--head:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:1.125rem/1.55 var(--body)}
-.page{max-width:60rem;margin-inline:auto;padding-block:2.5rem 4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;gap:3.5rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.55 var(--body)}
+.page{max-width:62rem;margin-inline:auto;padding-block:1.5rem 4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;gap:1.5rem}
+.page>*,.intro>*{min-width:0}
 h1,h2,h3,p,ol{margin:0}
-h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(2.75rem,12vw,4.5rem)}h1,h2,h3{font-weight:500}h2{font-size:2rem}h3{font-size:1.4rem}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,10vw,3.6rem)}h2{font-size:1.7rem}h3{font-size:1.3rem}
 p{max-width:38rem}
-.intro{display:grid;gap:2rem;align-items:center}
-.intro>div,.block{display:grid;gap:1rem;min-width:0;align-content:start}
-.lead{font-size:1.3rem;line-height:1.4}
-.house{width:100%;max-width:26rem;justify-self:center;background:var(--sage);border-radius:20px;padding:1.5rem}
-.house svg{display:block;width:100%;height:auto}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.8rem 1.8rem;border-radius:999px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:1.2rem;text-decoration:none;justify-self:start}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-ol{list-style:none;padding:0;display:grid;gap:1rem}
-li{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:1.25rem;display:grid;gap:.4rem;align-content:start}
-.small{font-size:1rem;color:var(--muted)}
-@media (min-width:760px){.intro{grid-template-columns:1.1fr .9fr}ol{grid-template-columns:repeat(3,1fr)}}
-.two{display:grid;gap:2.5rem}
-@media (min-width:760px){.two{grid-template-columns:1fr 1fr;gap:3rem}}
+.intro,.two{display:grid;gap:1.5rem}
+.text{display:grid;gap:1.1rem;align-content:center}
+.brand{display:flex;align-items:center;gap:1rem}
+.brand h1{min-width:0}
+.face{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid #ffb27a;object-fit:cover;object-position:30% 50%}
+.lead{font-size:1.25rem;line-height:1.45}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.8rem 2rem;border-radius:999px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:1.15rem;text-decoration:none;justify-self:start}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--card);border-radius:24px;padding:1.5rem;display:grid;gap:.8rem;align-content:start}
+.rooms{background:var(--lav);border-radius:24px;padding:1.1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.room{background:var(--card);border-radius:20px;overflow:hidden;padding-bottom:.8rem}
+.room img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 62%;margin-bottom:.6rem}
+.room strong{display:block;font-family:var(--head);font-size:1.1rem;padding-inline:.9rem}
+.room span{display:block;padding-inline:.9rem;font-weight:700;color:var(--ink)}
+.room.lit{box-shadow:0 0 0 3px var(--ink)}
+ol{list-style:none;padding:0;display:grid;gap:1.25rem}
+li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
+.dot{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:#3a2f86}
+li:nth-child(2) .dot{background:var(--peach);color:#7a3d0c}li:nth-child(3) .dot{background:var(--mint);color:#14573a}
+.dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.small{font-size:1rem;color:var(--muted)}.small a{color:var(--ink);display:inline-block;padding-block:.35rem}
+@media (min-width:760px){.intro,.two{grid-template-columns:1fr 1fr}.intro{gap:2.5rem;padding-block:1.5rem}ol{grid-template-columns:repeat(3,1fr)}li{grid-template-columns:1fr;align-content:start}.room img{height:140px}}
 @media (max-width:420px){.button{width:100%}}
 </style>
 </head>
 <body>
 <main class="page">
   <header class="intro">
-    <div>
-      <h1>The Handover</h1>
+    <div class="text">
+      <div class="brand"><img class="face" src="img/milo.jpg" alt=""><h1>The Handover</h1></div>
       <p class="lead">Tell us about your cat and home in your own words. Give your sitter a guide clear enough to follow without texting you.</p>
       <a class="button" href="https://claude.ai/artifact/VCBCCzvnxbd7eP6s4fx9BD">Open The Handover</a>
       <p class="small">You need a Claude account to use the AI. Use fictional or public sample content only.</p>
     </div>
-    <div class="house" aria-hidden="true">
-      <svg viewBox="0 0 320 206" font-size="14" text-anchor="middle" fill="var(--fg)" font-family="var(--body)">
-        <path d="M0 60 160 4l160 56z" fill="var(--ink)"/>
-        <rect x="2" y="66" width="156" height="62" rx="5" fill="var(--peach)" stroke="var(--ink)" stroke-width="2"/>
-        <text x="80" y="95">Kitchen</text>
-        <text x="80" y="114" font-weight="700">Next</text>
-        <rect x="162" y="66" width="156" height="62" rx="5" fill="var(--card)" stroke="var(--line)" stroke-width="1"/>
-        <text x="240" y="102">Living room</text>
-        <rect x="2" y="132" width="103" height="62" rx="5" fill="var(--card)" stroke="var(--line)" stroke-width="1"/>
-        <text x="53.5" y="168">Bedroom</text>
-        <rect x="109" y="132" width="103" height="62" rx="5" fill="var(--card)" stroke="var(--line)" stroke-width="1"/>
-        <text x="160.5" y="168">Bathroom</text>
-        <rect x="216" y="132" width="102" height="62" rx="5" fill="var(--card)" stroke="var(--line)" stroke-width="1"/>
-        <text x="267" y="168">Hallway</text>
-      </svg>
+    <div class="rooms" aria-hidden="true">
+      <div class="room lit"><img src="img/kitchen.jpg" alt=""><strong>Kitchen</strong><span>Next task</span></div>
+      <div class="room"><img src="img/living-room.jpg" alt=""><strong>Living room</strong></div>
+      <div class="room"><img src="img/bedroom.jpg" alt=""><strong>Bedroom</strong></div>
+      <div class="room"><img src="img/bathroom.jpg" alt=""><strong>Bathroom</strong></div>
     </div>
   </header>
 
   <div class="two">
-    <section class="block">
+    <section class="card">
       <h2>Who it's for</h2>
       <p>Cat owners handing over to a stranger for the first time, and the sitter staying in their home.</p>
     </section>
-    <section class="block">
+    <section class="card">
       <h2>The problem</h2>
       <p>Instructions are spoken, sometimes with short video clips. Details such as where the litter is or how much to give at breakfast stay vague, so the sitter texts the owner.</p>
     </section>
   </div>
 
-  <section class="block">
+  <section class="card">
     <h2>What it does</h2>
     <ol>
-      <li><h3>Organises your notes</h3><p>Type, paste or dictate. AI sorts your words into tasks, rooms and other sections.</p></li>
-      <li><h3>Asks what's unclear</h3><p>AI asks up to five questions about anything vague or forgotten. You edit and approve the guide.</p></li>
-      <li><h3>Guides your sitter</h3><p>They see the next task first, and the house lights up the room where it happens.</p></li>
+      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><div><h3>Organises your notes</h3><p>Type, paste or dictate. AI sorts your words into tasks, rooms and other sections.</p></div></li>
+      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><h3>Asks what's unclear</h3><p>AI asks up to five questions about anything vague or forgotten. You edit and approve the guide.</p></div></li>
+      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h3>Guides your sitter</h3><p>They see the next task first, and the room where it happens.</p></div></li>
     </ol>
     <p class="small">The Handover helps catch vague and commonly forgotten details. It never claims a guide is complete.</p>
   </section>
+
+  <p class="small">Sample photos from Unsplash: <a href="https://unsplash.com/photos/FJtCwcj-IBA">Ana Soares</a>, <a href="https://unsplash.com/photos/YABErdnJPGc">Sosey Interiors</a>, <a href="https://unsplash.com/photos/pYqXT6hoRbQ">Aleksandra Dementeva</a>, <a href="https://unsplash.com/photos/1Ge_48lDhl0">Taylor Friehl</a> and <a href="https://unsplash.com/photos/rI0-hNQTN4M">Clay Banks</a>.</p>
 </main>
 </body>
 </html>
