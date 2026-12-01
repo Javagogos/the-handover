@@ -1,22 +1,23 @@
 <title>The Handover</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Fredoka:wght@500;600&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Press+Start+2P&display=swap">
 <style>
 /* Layout: warm cream, big rounded photo cards, rounded type, coral actions and a floating plum bar. Light only, by choice */
 :root{color-scheme:light;--bg:#fff5ec;--card:#fff;--fg:#2d1b33;--muted:#6a5366;--line:#937f8c;--edge:#f4e4d7;--ink:#c23a2e;--on-ink:#fff;--lav:#ffe6d6;--pink:#ffd9e2;--peach:#ffd7a8;--mint:#cdf0e0;--bar:#c23a2e;--black:#3a1f4d;--night:#3a1f4d;--title:#0f7a5f;--warn:#93330a;--ok:#0f6b52;
---body:"Nunito",system-ui,sans-serif;--head:"Fredoka",system-ui,sans-serif}
+--body:"Plus Jakarta Sans",system-ui,sans-serif;--head:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:1.0625rem/1.5 var(--body)}
+body{background:var(--bg);color:var(--fg);font:1.0313rem/1.55 var(--body)}
 .page{max-width:44rem;margin-inline:auto;padding-block:1.25rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.25rem}
 .page>*,main>*{min-width:0}
 main{display:grid;gap:1.25rem}
 h1,h2,h3,p,ul,dl{margin:0}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2;text-wrap:balance}
-h1{font-size:1.35rem}h2{font-size:1.9rem}h3{font-size:1.35rem}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:1.2rem}h2{font-size:clamp(2rem,8.4vw,2.6rem)}h3{font-size:1.35rem}
 [tabindex="-1"]:focus{outline:none}
-.top{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-.top svg{width:72px;height:56px;flex:none}
-.win{fill:var(--lav);transition:fill .4s}.win.on{fill:#ffb27a}
+.top{display:grid;gap:.7rem}
+.brandline{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.win{height:6px;border-radius:3px;background:#f0d9c8;transition:background-color .4s}.win.on{background:var(--ink)}
 .muted{color:var(--muted)}.warn{color:var(--warn);font-weight:700}.ok{color:var(--ok);font-weight:700}
 .banner{border:2px solid var(--warn);border-radius:14px;padding:.75rem 1rem}
 label,.lab{display:block;font-weight:700;margin-bottom:.3rem}
@@ -36,7 +37,7 @@ button:disabled{opacity:.6;cursor:default}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
 details p{overflow-wrap:anywhere}
 .sec{display:grid;gap:.9rem}
-.form{display:grid;gap:1.25rem}.form>*{min-width:0}
+.form{display:grid;gap:1.1rem}.form>*{min-width:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .np{color:var(--warn);font-weight:700}
@@ -138,23 +139,64 @@ a{color:var(--ink)}
 @keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(20deg)}}
 @keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
-/* Approve bar stays in reach */
-.approve{position:sticky;bottom:0;z-index:4;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));background:var(--card);border-top:1px solid var(--edge);box-shadow:0 -6px 24px rgb(23 24 31/.1);padding:.75rem max(16px,env(safe-area-inset-right,0px)) calc(.75rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:.5rem}
-.approve .tell{display:flex;gap:.25rem 1rem;align-items:center;justify-content:space-between}
-.approve .tell p{min-width:0;line-height:1.35}
-.approve .tell button{flex:none;padding-inline:.2rem}
-.approve .acts{display:flex;gap:.6rem}
-.approve .acts button{flex:1 1 0;padding-inline:.6rem;min-width:0}
-html:has(.approve){scroll-padding-bottom:11rem}
-main:has(.approve){margin-bottom:-4rem}
-@media (min-width:700px){.approve{border-radius:22px 22px 0 0;padding-inline:1.25rem;margin-inline:0}}
-@media (max-height:32rem){.approve{position:static}html:has(.approve){scroll-padding-bottom:0}}
+/* Notes page: a composer with its tools built in */
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.circle{width:48px;height:48px;min-height:0;padding:0;border:1px solid var(--edge);border-radius:50%;background:#fff;color:var(--fg);display:grid;place-items:center;flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fbe6d6;border-radius:999px;padding:4px;width:min(14rem,54vw)}
+.seg button{min-height:44px;padding:.3rem .6rem;border:0;background:transparent;color:var(--fg);font-weight:700;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.seg button[aria-current]{background:#fff;box-shadow:0 2px 8px rgb(120 60 30/.16)}
+.seg .ic{width:18px;height:18px}
+.lead{color:var(--muted);font-size:1.0625rem;margin-top:.6rem}
+.paper{background:#fff;border:1.5px solid #f1dccb;border-radius:32px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.paper:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgb(194 58 46/.16)}
+.paper .ptop{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem .75rem 0 1.4rem;min-height:56px}
+.paper .ptop label{margin:0;color:var(--muted);font-weight:700;font-size:.9375rem}
+.paper .ptop button{min-height:44px;display:inline-flex;align-items:center;gap:.4rem;border:0;background:#fff3ea;color:var(--fg);padding:.3rem .95rem;font-size:.9375rem}
+.paper .ptop button .ic{width:17px;height:17px}
+.paper #notes{display:block;border:0;border-radius:0;outline:0;background:transparent;padding:.35rem 1.4rem 1.1rem;min-height:13rem;resize:none;overflow:hidden;font-size:1.125rem;line-height:1.65;field-sizing:content}
+.paper #notes::placeholder{color:#7b6876;opacity:1}
+.tools{border-top:1.5px solid #f6e8dc;padding:.8rem 0 .85rem;display:grid;gap:.7rem}
+.tools .lab2{padding-inline:1.4rem;color:var(--muted);font-size:.9375rem;font-weight:700}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:3px 1.4rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:.35rem 1rem;display:inline-flex;align-items:center;gap:.45rem;background:#fff3ea;color:var(--fg);border:0;font-weight:700;font-size:1rem;transition:background-color .15s}
+.chips button:hover{background:#ffe3d0}.chips .ic{width:18px;height:18px}
+.chips button.used{background:#dff3ea}
+.pfoot{display:flex;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;color:var(--muted);font-size:.9375rem;padding-inline:1.4rem}
+.pfoot span:last-child{display:inline-flex;align-items:center;gap:.35rem}
+.safe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;color:var(--muted);font-size:.9688rem;padding-inline:.4rem}
+.safe .ic{width:19px;height:19px;margin-top:.15rem}
+.empty{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
+.sendbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;background:rgb(255 255 255/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid #f1dccb;border-radius:32px;box-shadow:0 16px 40px rgb(58 31 77/.2);padding:.75rem;display:grid;gap:.55rem}
+.sendbar>button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;width:100%;min-height:60px;padding:.4rem .5rem .4rem 1.5rem;font-size:1.125rem;background:var(--night);border-color:var(--night)}
+.sendbar .go2{width:46px;height:46px;border-radius:50%;background:#ffc94d;color:#2d1b33;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+@media (hover:hover){.sendbar>button:hover .go2{transform:translateX(4px)}}
+.sendbar .sline{display:flex;justify-content:space-between;align-items:center;gap:.1rem 1rem;flex-wrap:wrap;padding-inline:.75rem}
+.sendbar .yesno button{min-height:56px}
+.sendbar .yesno{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.sendbar .yesno button{padding-inline:.6rem;min-width:0}
+html:has(.sendbar){scroll-padding-bottom:11rem}
+@media (max-height:32rem){.sendbar{position:static}html:has(.sendbar){scroll-padding-bottom:0}}
+.tickline{display:inline-flex;align-items:center;gap:.4rem}
+.sendbar .sline p{flex:1 1 12rem;min-width:0;line-height:1.35}
 /* Start and talk screens */
-.ways{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
-.way{display:grid;gap:.35rem;justify-items:start;text-align:left;border:0;border-radius:24px;background:var(--card);color:var(--fg);padding:1.25rem;font-weight:400;align-content:start}
-.way strong{font-family:var(--head);font-size:1.35rem}
-.way.talkit{background:var(--night);color:#fff}
-.way .cat{width:112px;height:100px}.way .cat svg{width:100%;height:100%}
+.ways{display:grid;gap:1.6rem 1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));padding-top:4.6rem}
+.way{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:.45rem;text-align:left;border:0;border-radius:30px;color:var(--fg);padding:1.4rem 1.25rem 1.25rem;font-weight:400;transform:translateY(0);transition:transform .16s cubic-bezier(.2,1.6,.4,1),box-shadow .16s}
+.way strong{font-family:var(--head);font-weight:600;font-size:1.5rem;line-height:1.15}
+.way.talkit{background:var(--night);color:#fff;box-shadow:0 8px 0 #1f0d2c,0 20px 30px rgb(58 31 77/.28)}
+.way.writeit{background:#fff;box-shadow:0 8px 0 #ecd2bf,0 20px 30px rgb(120 60 30/.14)}
+.way .cat{position:absolute;right:1.1rem;top:-5.2rem;width:104px;height:93px;pointer-events:none}.way .cat svg{width:100%;height:100%;overflow:visible}
+.cta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;margin-top:.7rem;border-radius:999px;font-weight:800;font-size:1.1rem;padding-inline:1.1rem}
+.talkit .cta{background:#ffc94d;color:#2d1b33}
+.writeit .cta{background:var(--ink);color:#fff}
+.cta .ic:last-child{transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+@media (hover:hover){.way:hover{transform:translateY(-4px)}.way.talkit:hover{box-shadow:0 12px 0 #1f0d2c,0 26px 36px rgb(58 31 77/.32)}.way.writeit:hover{box-shadow:0 12px 0 #ecd2bf,0 26px 36px rgb(120 60 30/.18)}.way:hover .cta .ic:last-child{transform:translateX(5px)}.way:hover .paw{animation:wave .45s ease-in-out infinite alternate}}
+.way:focus-visible .paw{animation:wave .45s ease-in-out infinite alternate}
+.way:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.way.talkit:active,.way.writeit:active{transform:translateY(6px)}
+.way.talkit:active{box-shadow:0 2px 0 #1f0d2c,0 6px 12px rgb(58 31 77/.28)}.way.writeit:active{box-shadow:0 2px 0 #ecd2bf,0 6px 12px rgb(120 60 30/.14)}
+.paw{transform-origin:58px 104px}
+@keyframes wave{from{transform:rotate(70deg)}to{transform:rotate(135deg)}}
 .talk{background:var(--night);color:#fff;border-radius:28px;padding:1rem 1rem 1.25rem;display:grid;gap:.7rem;justify-items:center;text-align:center}
 .talk .bar{width:100%;display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap}
 .talk button.text,.talk button.quiet{color:#fff}.talk button.quiet{border-color:#f0e2f7}
@@ -234,8 +276,8 @@ dialog.quick::backdrop{background:rgb(58 31 77/.55)}
 </style>
 <div class="page">
   <header class="top" id="top">
-    <svg viewBox="0 0 84 64" aria-hidden="true"><path d="M4 28 42 4l38 24v4H4z" fill="var(--ink)"/><rect x="10" y="32" width="64" height="30" fill="#ff8a6b"/><rect class="win" x="16" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="35.500" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="55" y="39" width="13" height="14" rx="1.5"/></svg>
-    <div><h1>The Handover</h1><p class="muted" id="step"></p></div>
+    <div class="brandline"><h1>The Handover</h1><p class="muted" id="step"></p></div>
+    <div class="segs" aria-hidden="true"><i class="win"></i><i class="win"></i><i class="win"></i></div>
   </header>
   <p id="status" role="status"></p>
   <main id="app"></main>
@@ -413,7 +455,7 @@ let S = { step: 1, notes: "", guide: null, approved: null, premade: false, view:
 try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.step) S = Object.assign(S, saved); } catch (e) {}
 // Drafts saved by the first version kept gaps as a list
 [S.guide, S.approved].forEach(g => g && g.tasks.forEach(t => { if (Array.isArray(t.gaps)) t.gaps = Object.fromEntries(t.gaps.map(k => [k, ""])); }));
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
 const app = document.getElementById("app");
 const say = (t, cls) => { const s = document.getElementById("status"); s.textContent = t; s.className = cls || ""; };
 let ctl = null, seq = 0, removed = null;
@@ -444,7 +486,7 @@ function render(focus) {
   const inSitter = S.view === "sitter" && !!S.approved;
   document.getElementById("top").hidden = inSitter;
   if (inSitter) { const st = document.getElementById("status"); if (!st.textContent) st.className = "vh"; app.replaceChildren(...sitter().filter(Boolean)); if (focus) { scrollTo(0, 0); const t = app.querySelector("h2"); if (t) t.focus(); } return; }
-  document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < S.step - 1 || (i === 2 && !!S.approved && S.step === 3)));
+  document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < S.step));
   document.getElementById("step").textContent = `Step ${S.step} of 3: ${["Tell us", "Fill the gaps", "Review and approve"][S.step - 1]}`;
   app.replaceChildren(...[capture, gaps, review][S.step - 1]().filter(Boolean));
   if (focus) { scrollTo(0, 0); const t = app.querySelector("h2"); if (t) t.focus(); }
@@ -618,10 +660,10 @@ function startScreen() {
   const face = h("span", { cls: "cat" }, catArt());
   return [heading("Tell us about your cat and home"), h("p", {}, "We'll turn it into a guide your sitter can follow without texting you."),
     h("div", { cls: "ways" },
-      h("button", { type: "button", cls: "way talkit", onclick: () => { S.mode = "talk"; if (!S.talk) S.talk = { i: 0, follow: "", turns: [], draft: "" }; save(); say(""); render(true); if (talkUI) talkUI.hello(); } }, face, h("strong", {}, S.talk && S.talk.turns.length ? "Carry on talking" : "Talk it through"), h("span", {}, "A few friendly questions. Answer out loud or by typing.")),
-      h("button", { type: "button", cls: "way", onclick: () => { S.mode = "write"; save(); say(""); render(true); } }, h("strong", {}, "Write or paste"), h("span", {}, "Already have notes? Add them in any order."))),
-    h("div", { cls: "row" }, h("button", { type: "button", cls: "quiet", onclick: () => { S.notes = MILO; S.mode = "write"; S.heard = false; save(); render(true); say("Fictional sample added."); } }, "Try a fictional sample"),
-      S.guide && h("button", { type: "button", cls: "text", onclick: () => go(S.guide.questions.length ? 2 : 3) }, "Back to my draft"))];
+      h("button", { type: "button", cls: "way talkit", onclick: () => { S.mode = "talk"; if (!S.talk) S.talk = { i: 0, follow: "", turns: [], draft: "" }; save(); say(""); render(true); if (talkUI) talkUI.hello(); } }, face, h("strong", {}, "Talk it through"), h("span", {}, "A few friendly questions. Answer out loud or by typing."), h("span", { cls: "cta" }, icon("mic"), S.talk && S.talk.turns.length ? "Carry on talking" : "Start talking", icon("next"))),
+      h("button", { type: "button", cls: "way writeit", onclick: () => { S.mode = "write"; save(); say(""); render(true); } }, h("strong", {}, "Write or paste"), h("span", {}, "Already have notes? Add them in any order."), h("span", { cls: "cta" }, icon("pen"), S.notes.trim() ? "Carry on writing" : "Start writing", icon("next")))),
+    h("div", { cls: "row" }, h("button", { type: "button", cls: "quiet", onclick: () => { const own = S.notes.trim() && S.notes.trim() !== MILO.trim(); replaceNotes(MILO); S.mode = "write"; save(); say(""); render(true); if (own) { say("Milo's sample replaced your notes."); document.getElementById("status").append(" ", h("button", { type: "button", cls: "text", onclick: () => { S.notes = oldNotes.notes; S.heard = oldNotes.heard; oldNotes = null; save(); say(""); render(); } }, "Undo")); } } }, "Try a fictional sample"),
+      S.guide && h("button", { type: "button", cls: "text", onclick: () => go(S.guide.questions.length ? 2 : 3) }, "Open my guide"))];
 }
 
 function talkScreen() {
@@ -693,18 +735,53 @@ function finishTalk() {
   S.talk = null; S.mode = "write"; S.heard = !!said; save(); render(true);
   say(said ? "" : "Nothing was recorded, so there's nothing to add yet.", said ? "" : "warn");
 }
+const PROMPTS = [["Food", "Kitchen", "Food: "], ["Water and litter", "Bathroom", "Water and litter: "], ["Medicine", "plus", "Medicine: "], ["Habits", "About the cat", "Habits: "], ["The home", "home", "The home: "], ["If something goes wrong", "help", "If something goes wrong: "]];
+let oldNotes = null; // what was in the box before it was cleared or replaced
+function replaceNotes(text) { oldNotes = { notes: S.notes, heard: S.heard }; S.notes = text; S.heard = false; save(); }
 function capture() {
   if (S.mode !== "talk") talkUI = null;
   if (S.mode === "talk" && S.talk && S.talk.i < TOPICS.length) return talkScreen();
   if (S.mode !== "write" && !S.notes.trim()) return startScreen();
   if (S.mode === "start") return startScreen();
-  const notes = h("textarea", { id: "notes", value: S.notes });
+  const notes = h("textarea", { id: "notes", value: S.notes, rows: 8, placeholder: "For example: breakfast is at 8am, one pouch in the blue bowl\u2026" });
   notes.setAttribute("aria-describedby", "nh");
-  notes.oninput = () => { S.notes = notes.value; save(); };
-  const run = h("button", { type: "button" }, "Organise my notes"), form = h("div", { cls: "form" });
+  const words = h("span", {}), kept = h("span", {}), clear = h("button", { type: "button" }, icon("trash"), "Clear"), over = h("p", { cls: "warn", hidden: true });
+  const run = h("button", { type: "button", id: "organise" }, "Organise my notes", h("span", { cls: "go2" }, icon("arrow"))), form = h("div", { cls: "form" }), bar = h("div", { cls: "sendbar" }), starter = h("div", { cls: "empty" });
   const fallback = h("div", { hidden: true }, h("button", { type: "button", cls: "quiet", onclick: usePremade }, "Show the pre-made sample instead"));
+  const chips = PROMPTS.map(p => h("button", { type: "button", onclick: () => addPrompt(p[2]) }, icon(p[1]), p[0]));
+  const isMilo = () => S.notes.trim() === MILO.trim();
+  const grow = () => { notes.style.height = "auto"; notes.style.height = notes.scrollHeight + "px"; };
+  const sync = stored => {
+    const n = (ownWords(notes.value).match(/\S+/g) || []).length;
+    words.textContent = n ? `${n} ${n === 1 ? "word" : "words"}` : "Nothing here yet";
+    kept.textContent = n ? (stored === false ? "Couldn't save in this browser" : "Saved in this browser") : "";
+    chips.forEach((c, i) => { const used = notes.value.includes(PROMPTS[i][2].trim()); c.classList.toggle("used", used); c.replaceChildren(icon(used ? "check" : PROMPTS[i][1]), PROMPTS[i][0]); });
+    clear.hidden = !notes.value; starter.hidden = !!notes.value.trim();
+    over.hidden = notes.value.length <= 20000; over.textContent = "That's longer than we can read in one go. Anything past about 3,500 words will be left out.";
+    grow();
+  };
+  notes.oninput = () => { S.notes = notes.value; sync(save()); };
+  const undo = () => { if (!oldNotes) return; S.notes = oldNotes.notes; S.heard = oldNotes.heard; oldNotes = null; save(); say(""); render(); const b = document.getElementById("notes"); if (b) b.focus(); };
+  const offerUndo = msg => { say(msg); document.getElementById("status").append(" ", h("button", { type: "button", cls: "text", onclick: undo }, "Undo")); };
+  clear.onclick = () => { replaceNotes(""); render(); offerUndo("Notes cleared."); const b = document.getElementById("notes"); if (b) b.focus({ preventScroll: true }); };
+  const addPrompt = text => {
+    const has = notes.value.indexOf(text.trim());
+    if (has >= 0) { const nl = notes.value.indexOf("\n", has), end = nl < 0 ? notes.value.length : nl; notes.focus({ preventScroll: true }); notes.setSelectionRange(end, end); say("Already in your notes.", "vh"); return; }
+    const at = notes.value.trimEnd(); notes.value = (at ? at + "\n\n" : "") + text; S.notes = notes.value; sync(save());
+    notes.focus({ preventScroll: true }); notes.setSelectionRange(notes.value.length, notes.value.length); notes.scrollIntoView({ block: "end" }); say(text.replace(": ", "") + " added to your notes.", "vh");
+  };
+  let sure = false;
+  const hint = h("p", { role: "status" }), openDraft = S.guide && h("button", { type: "button", cls: "text", onclick: () => go(S.guide.questions.length ? 2 : 3) }, "Open my guide");
+  const normalBar = () => { hint.textContent = S.guide ? "You already have a guide." : "Next: a few questions to fill the gaps."; hint.className = "muted"; bar.replaceChildren(h("div", { cls: "sline" }, hint, openDraft), run); };
+  const askReplace = () => {
+    hint.textContent = S.approved ? "Replace your approved guide? Your edits and ticks will go." : "Replace your guide? Your answers and edits will go."; hint.className = "warn";
+    const yes = h("button", { type: "button", onclick: () => { sure = true; normalBar(); run.onclick(); } }, "Replace it"), no = h("button", { type: "button", cls: "quiet", onclick: () => { normalBar(); run.focus(); } }, "Keep it");
+    bar.replaceChildren(h("div", { cls: "sline" }, hint), h("div", { cls: "yesno" }, no, yes)); no.focus();
+  };
   run.onclick = async () => {
-    if (!S.notes.trim()) { say("Write something about your cat and home first.", "warn"); notes.focus(); return; }
+    if (!S.notes.trim()) { hint.textContent = "Write something about your cat and home first."; hint.className = "warn"; notes.focus(); return; }
+    if (S.guide && !sure) { askReplace(); return; }
+    sure = false;
     run.disabled = true; fallback.hidden = true; ctl = new AbortController();
     const mine = ctl, L = loader(S.notes, () => mine.abort());
     form.hidden = true; form.after(L.node); scrollTo(0, 0); L.title.focus({ preventScroll: true });
@@ -723,19 +800,23 @@ function capture() {
       const code = e && e.code;
       say(code === "absent" ? "Live AI is not available here. Open this page on claude.ai while signed in." : COPY[code] || "That did not work. Your notes are still here. Try once more.", "warn");
       fallback.hidden = code === "cancelled";
-    } finally { L.end(); L.node.remove(); form.hidden = false; run.disabled = false; if (!ok) { scrollTo(0, 0); run.focus({ preventScroll: true }); } }
+    } finally { L.end(); L.node.remove(); form.hidden = false; run.disabled = false; if (!ok) { normalBar(); grow(); scrollTo(0, 0); run.focus({ preventScroll: true }); } }
   };
+  starter.append(h("span", { cls: "muted" }, "Just looking?"), h("button", { type: "button", cls: "text", onclick: () => { replaceNotes(MILO); render(); offerUndo("Milo's sample added."); } }, "Use a fictional sample"));
   form.append(...[
-    heading(S.heard ? "Here's what you told us" : "Tell us about your cat and home"),
-    h("p", {}, S.heard ? "Fix anything that isn't right, then we'll organise it. Lines starting \u201cAsked:\u201d are our questions." : "Write it the way you'd say it. Or use the microphone on your phone's keyboard. Don't worry about order."),
-    h("div", {}, h("label", { htmlFor: "notes" }, "Your notes"), notes,
-      h("p", { id: "nh", cls: "muted" }, "Leave out passwords, door and alarm codes, and where keys are kept. Your notes are sent to Claude to be organised.")),
-    S.guide && h("p", { cls: "warn" }, "You already have a draft. Organising again replaces it."),
-    h("div", { cls: "row" }, run, h("button", { type: "button", cls: "quiet", onclick: () => { S.notes = MILO; S.heard = false; save(); render(); say("Fictional sample added."); } }, "Try a fictional sample"),
-      h("button", { type: "button", cls: "text", onclick: () => { S.mode = "start"; save(); say(""); render(true); } }, "Talk it through instead"),
-      S.guide && h("button", { type: "button", cls: "text", onclick: () => go(S.guide.questions.length ? 2 : 3) }, "Back to my draft")),
-    fallback
+    h("div", { cls: "crumbs" }, h("button", { type: "button", cls: "circle", "aria-label": "Back", onclick: () => { S.mode = "start"; save(); say(""); render(true); } }, icon("back")),
+      h("div", { cls: "seg", role: "group", "aria-label": "How to add your notes" }, h("button", { type: "button", onclick: () => { S.mode = "talk"; if (!S.talk) S.talk = { i: 0, follow: "", turns: [], draft: "" }; save(); say(""); render(true); if (talkUI) talkUI.hello(); } }, icon("mic"), "Talk"), h("button", { type: "button", "aria-current": "true", onclick: () => notes.focus() }, icon("pen"), "Write")),
+      h("span", { style: "width:48px", "aria-hidden": "true" })),
+    h("div", {}, heading(S.heard ? "Here's what you told us" : isMilo() ? "Milo's sample notes" : "What should your sitter know?"),
+      h("p", { cls: "lead" }, S.heard ? "Fix anything that isn't right. Lines starting \u201cAsked:\u201d are our questions." : isMilo() ? "A made-up example. Change anything, or organise it as it is." : "Say it your way, in any order. We'll sort it and ask about anything missing.")),
+    h("div", { cls: "safe", id: "nh" }, icon("lock"), h("p", {}, "Leave out passwords, codes and where keys are kept. Your notes go to Claude to be organised.")),
+    h("div", { cls: "paper" }, h("div", { cls: "ptop" }, h("label", { htmlFor: "notes" }, "Your notes"), clear), notes,
+      h("div", { cls: "tools" }, h("div", { cls: "lab2", id: "pr" }, "Tap to add a topic"), h("div", { cls: "chips", role: "group", "aria-labelledby": "pr" }, chips), h("div", { cls: "pfoot" }, words, kept))),
+    over, starter,
+    fallback, bar
   ].filter(Boolean));
+  normalBar();
+  setTimeout(() => sync(true), 0); document.fonts && document.fonts.ready.then(() => { if (notes.isConnected) grow(); });
   return [form];
 }
 function usePremade() { S.notes = MILO; const pg = normalise(PREMADE, MILO); pg.photos = startPhotos(); S.guide = pg; S.approved = null; S.premade = true; S.ticks = {}; S.later = {}; S.heard = false; S.day = ""; go(2); }
@@ -766,15 +847,18 @@ function removeBtn(list, x, name) {
   } }, "Remove");
 }
 function review() {
-  const g = S.guide, state = h("p", {}), btn = h("button", { type: "button" }), view = h("button", { type: "button", cls: "quiet", onclick: () => showSitter("today") }, "View as sitter");
+  const g = S.guide, state = h("p", {}), label = h("span", {}), btn = h("button", { type: "button", id: "approve" }, label, h("span", { cls: "go2" }, icon("arrow")));
   const upd = () => {
     const same = S.approved && JSON.stringify(S.approved) === JSON.stringify(g), n = gapCount(g);
-    state.className = same ? "ok" : "";
-    state.textContent = same ? "Approved. This is the version your sitter will see." : (S.approved ? "Your changes aren't approved yet. " : "Your sitter sees nothing until you approve. ") + (n ? `${n} ${n === 1 ? "gap" : "gaps"} will show as “Not provided”.` : "");
-    btn.textContent = same ? "Approved" : S.approved ? "Approve changes" : "Approve this guide"; btn.disabled = !!same; view.hidden = !S.approved; save(); if (!same && document.getElementById("status").textContent === "Guide approved.") say("");
-    document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < 2 || !!S.approved));
+    state.className = same ? "ok tickline" : "";
+    state.replaceChildren(...(same ? [icon("check"), "Approved. Your sitter sees this version."] : [(S.approved ? "Changes not approved yet. " : "Not approved yet. ") + (n ? `${n} ${n === 1 ? "gap" : "gaps"} will say \u201cNot provided\u201d.` : "")]));
+    label.textContent = same ? "View as sitter" : S.approved ? "Approve changes" : "Approve and view"; save();
   };
-  btn.onclick = () => { S.approved = JSON.parse(JSON.stringify(g)); storePhotos(); upd(); say("Guide approved."); };
+  btn.onclick = () => {
+    const same = S.approved && JSON.stringify(S.approved) === JSON.stringify(g);
+    if (!same) { S.approved = JSON.parse(JSON.stringify(g)); storePhotos(); }
+    showSitter("today"); if (!same) say("Guide approved.", "vh");
+  };
   const set = (o, k) => v => { o[k] = v; upd(); };
   const gapHint = on => on ? { hint: "If left blank: “Not provided: ask the owner”.", hintCls: "warn" } : {};
   const taskCard = t => h("div", { cls: "card" },
@@ -790,8 +874,9 @@ function review() {
   const newId = () => "n" + Date.now().toString(36);
   const add = (list, x) => { list.push(x); save(); render(); const el = document.getElementById(x.id + (x.what === undefined ? "text" : "what")); if (el) el.focus(); };
   const out = [
+    h("div", { cls: "crumbs" }, h("button", { type: "button", cls: "text", style: "display:inline-flex;align-items:center;gap:.4rem", onclick: () => go(1) }, icon("back"), "Back to notes")),
     premadeBanner(), heading("Check your guide"),
-    h("p", {}, "Change anything that isn't right, then approve it. We can spot common gaps, but we can't know everything about your home."),
+    h("p", {}, "Change anything that isn't right. Your sitter sees nothing until you approve it, and then only what you approved. We can spot common gaps, but we can't know everything about your home."),
     h("section", { cls: "sec" }, h("h3", {}, "The stay"), h("div", { cls: "card" }, h("div", { cls: "grid" },
       field("Cat's name", g.cat.name, set(g.cat, "name"), { id: "catname" }), field("Where they sleep", g.cat.sleeps, set(g.cat, "sleeps"), { id: "catsleep" }),
       field("Sitter's name", g.stay.sitter, set(g.stay, "sitter"), { id: "sitter" }), field("Dates", g.stay.dates, set(g.stay, "dates"), { id: "dates" })))),
@@ -807,7 +892,7 @@ function review() {
     out.push(h("section", { cls: "sec" }, h("h3", {}, sec), items.length ? items.map(factCard) : h("p", { cls: "muted" }, "Nothing here yet."),
       h("div", {}, h("button", { type: "button", cls: "text", "aria-label": "Add to " + sec, onclick: () => add(g.facts, { id: newId(), section: sec, label: "", text: "", detail: "", src: [], check: false, gap: false }) }, "Add to this section"))));
   });
-  out.push(h("section", { cls: "approve", "aria-label": "Approve your guide" }, h("div", { cls: "tell" }, state, h("button", { type: "button", cls: "text", onclick: () => go(1) }, "Back to notes")), h("div", { cls: "acts" }, btn, view)));
+  out.push(h("section", { cls: "sendbar", "aria-label": "Approve your guide" }, h("div", { cls: "sline" }, state), btn));
   upd();
   return out;
 }
@@ -881,7 +966,7 @@ const ICON = {
   today: ["m3 17 2 2 4-4", "m3 7 2 2 4-4", "M13 6h8", "M13 12h8", "M13 18h8"],
   home: ["M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
   help: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
-  check: ["M20 6 9 17l-5-5"], plus: ["M12 5v14", "M5 12h14"], later: ["M9 14 4 9l5-5", "M4 9h10.500a5.500 5.500 0 0 1 0 11H11"], mic: ["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 19v3"], paw: ["M9 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M16 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M18 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M9 10a5 5 0 0 1 5 5v3.500a3.500 3.500 0 0 1-6.840 1.045Q6.520 17.480 4.460 16.840A3.500 3.500 0 0 1 5.500 10Z"], next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
+  check: ["M20 6 9 17l-5-5"], plus: ["M12 5v14", "M5 12h14"], trash: ["M3 6h18", "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"], arrow: ["M5 12h14", "m12 5 7 7-7 7"], lock: ["M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 10 0v4"], pen: ["M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.320a2 2 0 0 0 .83-.497z", "m15 5 4 4"], later: ["M9 14 4 9l5-5", "M4 9h10.500a5.500 5.500 0 0 1 0 11H11"], mic: ["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 19v3"], paw: ["M9 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M16 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M18 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M9 10a5 5 0 0 1 5 5v3.500a3.500 3.500 0 0 1-6.840 1.045Q6.520 17.480 4.460 16.840A3.500 3.500 0 0 1 5.500 10Z"], next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
   "About the cat": ["M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z", "M8 14v.5", "M16 14v.5", "M11.25 16.25h1.5L12 17l-.75-.75Z"],
   "Local area": ["M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0", "M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
   "Kitchen": ["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"],
