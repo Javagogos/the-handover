@@ -5,83 +5,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Handover</title>
 <meta name="description" content="Turn your cat and home notes into a guide clear enough for your sitter to follow without texting you.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
 <style>
-/* Same look as the app: white rounded cards on pale grey, serif headings, violet actions. Light only, by choice */
-:root{color-scheme:light;--bg:#eff1f5;--card:#fff;--fg:#17181f;--muted:#565b6b;--ink:#5546b8;--on-ink:#fff;--lav:#e6e3fb;--peach:#ffd9bb;--mint:#d3f1e1;--black:#111217;
---body:"Inter",system-ui,sans-serif;--head:"Playfair Display",Georgia,serif}
+/* Same look as the app: warm cream, crisp type, plum and coral, curved photo cards and the cat. Light only, by choice */
+:root{color-scheme:light;--bg:#fff5ec;--fg:#2d1b33;--muted:#6a5366;--ink:#c23a2e;--plum:#3a1f4d;--title:#0f7a5f;--sun:#ffc94d;--body:"Plus Jakarta Sans",system-ui,sans-serif;--head:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.55 var(--body)}
-.page{max-width:62rem;margin-inline:auto;padding-block:1.5rem 4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;gap:1.5rem}
-.page>*,.intro>*{min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.6 var(--body)}
+.page{max-width:66rem;margin-inline:auto;padding-block:1.5rem 3rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;gap:3.5rem}
+.page>*{min-width:0}
 h1,h2,h3,p,ol{margin:0}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(2.2rem,10vw,3.6rem)}h2{font-size:1.7rem}h3{font-size:1.3rem}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(3rem,13.500vw,5.25rem)}h2{font-size:clamp(1.9rem,7vw,2.6rem)}h3{font-size:1.4rem;line-height:1.15}
 p{max-width:38rem}
-.intro,.two{display:grid;gap:1.5rem}
-.text{display:grid;gap:1.1rem;align-content:center}
-.brand{display:flex;align-items:center;gap:1rem}
-.brand h1{min-width:0}
-.face{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid #ffb27a;object-fit:cover;object-position:30% 50%}
-.lead{font-size:1.25rem;line-height:1.45}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.8rem 2rem;border-radius:999px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:1.15rem;text-decoration:none;justify-self:start}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.card{background:var(--card);border-radius:24px;padding:1.5rem;display:grid;gap:.8rem;align-content:start}
-.rooms{background:var(--lav);border-radius:24px;padding:1.1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
-.room{background:var(--card);border-radius:20px;overflow:hidden;padding-bottom:.8rem}
-.room img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 62%;margin-bottom:.6rem}
-.room strong{display:block;font-family:var(--head);font-size:1.1rem;padding-inline:.9rem}
-.room span{display:block;padding-inline:.9rem;font-weight:700;color:var(--ink)}
-.room.lit{box-shadow:0 0 0 3px var(--ink)}
-ol{list-style:none;padding:0;display:grid;gap:1.25rem}
-li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
-.dot{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:#3a2f86}
-li:nth-child(2) .dot{background:var(--peach);color:#7a3d0c}li:nth-child(3) .dot{background:var(--mint);color:#14573a}
-.dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.intro{display:grid;gap:2.5rem;align-items:center}
+.text{display:grid;gap:1.25rem;justify-items:start}
+.lead{font-size:1.25rem;line-height:1.5}
+.button{display:inline-grid;grid-template-columns:1fr auto;gap:1.25rem;align-items:center;min-height:66px;padding:.5rem .6rem .5rem 1.75rem;border-radius:999px;background:var(--plum);color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none;box-shadow:0 14px 30px rgb(58 31 77/.28)}
+.button span{width:50px;height:50px;border-radius:50%;background:var(--sun);color:var(--fg);display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+@media (hover:hover){.button:hover span{transform:translateX(4px)}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}.button:focus-visible{border-radius:999px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .small{font-size:1rem;color:var(--muted)}.small a{color:var(--ink);display:inline-block;padding-block:.35rem}
-@media (min-width:760px){.intro,.two{grid-template-columns:1fr 1fr}.intro{gap:2.5rem;padding-block:1.5rem}ol{grid-template-columns:repeat(3,1fr)}li{grid-template-columns:1fr;align-content:start}.room img{height:140px}}
+.show{position:relative;justify-self:center;width:min(21rem,92%);padding-top:5.4rem}
+.cat{position:absolute;right:8%;top:0;width:122px;height:109px;overflow:visible;z-index:3}
+.tail{transform-origin:116px 108px;animation:wag 1.3s ease-in-out infinite alternate}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.8s infinite}
+.stack{position:relative}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;border-radius:34px;background:#fff;box-shadow:0 10px 26px rgb(120 60 30/.14)}
+.stack::before{transform:translateY(24px) scale(.88);transform-origin:50% 100%}.stack::after{transform:translateY(12px) scale(.94);transform-origin:50% 100%}
+.tcard{position:relative;z-index:2;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 18px 40px rgb(120 60 30/.18)}
+.curve{position:relative;height:225px;overflow:hidden}
+.curve img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.curve::after{content:"";position:absolute;left:-22%;width:150%;height:150px;bottom:-104px;border-radius:50%;background:#fff;transform:rotate(-7deg)}
+.curve::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:#fff;z-index:1}
+.tbody{padding:.2rem 1.5rem 6.2rem;background:#fff}
+.tbody strong{display:block;font:800 1.7rem/1.1 var(--head);letter-spacing:-.02em;color:var(--title)}
+.three{position:absolute;z-index:4;right:1rem;bottom:.8rem;display:flex;gap:.7rem;align-items:flex-end;font-size:.9375rem;font-weight:700}
+.three div{display:grid;justify-items:center;gap:.25rem}
+.three i{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgb(120 60 30/.22)}
+.three .y i{width:72px;height:72px;background:var(--ink);color:#fff;outline:4px dotted var(--ink);outline-offset:3px}
+.blob{position:absolute;border-radius:50%;animation:float 5s ease-in-out infinite alternate}
+.two{display:grid;gap:1.25rem}
+.panel{border-radius:32px;padding:1.9rem 1.6rem;display:grid;gap:.9rem;align-content:start}
+.panel.a{background:#ffe4cf}.panel.b{background:var(--plum);color:#fff}
+.what{display:grid;gap:1.6rem}
+ol{list-style:none;padding:0;display:grid;gap:1.1rem}
+li{background:#fff;border-radius:30px;padding:1.5rem;display:grid;gap:.7rem;align-content:start;box-shadow:0 12px 30px rgb(120 60 30/.1)}
+.dot{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;background:#ffe0c4;color:#7a2a1f}
+li:nth-child(2) .dot{background:#cdf0e0;color:#0c5140}li:nth-child(3) .dot{background:#e6dcf5;color:#3a1f4d}
+@media (min-width:800px){.page{gap:5rem;padding-block:3rem 4rem}.intro{grid-template-columns:1.15fr .85fr;gap:3rem}.two{grid-template-columns:1fr 1fr}ol{grid-template-columns:repeat(3,1fr)}.panel{padding:2.4rem}}
 @media (max-width:420px){.button{width:100%}}
+@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(18deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="page">
   <header class="intro">
     <div class="text">
-      <div class="brand"><img class="face" src="img/milo.jpg" alt=""><h1>The Handover</h1></div>
+      <h1>The Handover</h1>
       <p class="lead">Tell us about your cat and home in your own words. Give your sitter a guide clear enough to follow without texting you.</p>
-      <a class="button" href="https://claude.ai/artifact/VCBCCzvnxbd7eP6s4fx9BD">Open The Handover</a>
+      <a class="button" href="https://claude.ai/artifact/VCBCCzvnxbd7eP6s4fx9BD">Open The Handover<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       <p class="small">You need a Claude account to use the AI. Use fictional or public sample content only.</p>
     </div>
-    <div class="rooms" aria-hidden="true">
-      <div class="room lit"><img src="img/kitchen.jpg" alt=""><strong>Kitchen</strong><span>Next task</span></div>
-      <div class="room"><img src="img/living-room.jpg" alt=""><strong>Living room</strong></div>
-      <div class="room"><img src="img/bedroom.jpg" alt=""><strong>Bedroom</strong></div>
-      <div class="room"><img src="img/bathroom.jpg" alt=""><strong>Bathroom</strong></div>
+    <div class="show" aria-hidden="true"><i class="blob" style="left:-6%;top:34%;width:16px;height:16px;background:#ffc94d;animation-delay:-0s"></i><i class="blob" style="left:101%;top:40%;width:20px;height:20px;background:#8fdcc0;animation-delay:-1s"></i><i class="blob" style="left:104%;top:74%;width:11px;height:11px;background:#ff9db0;animation-delay:-2s"></i><i class="blob" style="left:-7%;top:80%;width:20px;height:20px;background:#8fdcc0;animation-delay:-3s"></i><i class="blob" style="left:8%;top:14%;width:10px;height:10px;background:#ff9db0;animation-delay:-4s"></i>
+      <svg class="cat" viewBox="0 0 168 150" aria-hidden="true"><g class="tail"><path d="M112 124C156 128 160 88 138 74" fill="none" stroke="#ffb27a" stroke-width="14" stroke-linecap="round"/><path d="M141 80C140 77 139 75 138 74" fill="none" stroke="#ffe3cc" stroke-width="14" stroke-linecap="round"/></g><ellipse cx="84" cy="116" rx="40" ry="34" fill="#ffb27a"/><path d="M108 96l12-5M112 108l13-2M112 120l13 2" stroke="#e58a48" stroke-width="5" stroke-linecap="round"/><ellipse cx="76" cy="122" rx="20" ry="22" fill="#ffe3cc"/><rect x="80" y="122" width="22" height="28" rx="11" fill="#ffb27a"/><path d="M42 46 40 10 68 28ZM106 46 108 10 80 28Z" fill="#ffb27a" stroke="#ffb27a" stroke-width="6" stroke-linejoin="round"/><path d="M48 34 47 20 58 28ZM100 34 101 20 90 28Z" fill="#ff9fb0"/><ellipse cx="74" cy="56" rx="38" ry="32" fill="#ffb27a"/><path d="M74 26v12M62 28l3 10M86 28l-3 10" stroke="#e58a48" stroke-width="5" stroke-linecap="round"/><ellipse cx="74" cy="70" rx="18" ry="13" fill="#ffe3cc"/><g class="eyes"><ellipse cx="58" cy="53" rx="10" ry="11" fill="#fff"/><ellipse cx="90" cy="53" rx="10" ry="11" fill="#fff"/><ellipse cx="58" cy="53" rx="6" ry="8" fill="#2a1b3d"/><ellipse cx="90" cy="53" rx="6" ry="8" fill="#2a1b3d"/><circle cx="60" cy="50" r="2.2" fill="#fff"/><circle cx="92" cy="50" r="2.2" fill="#fff"/></g><path d="M69 64h10l-5 6z" fill="#ff7d95" stroke="#ff7d95" stroke-width="2" stroke-linejoin="round"/><path d="M74 70q-1 7-9 6M74 70q1 7 9 6" fill="none" stroke="#2a1b3d" stroke-width="2.6" stroke-linecap="round"/><path d="M50 70 30 66M50 75 31 79M98 70l20-4M98 75l19 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="46" y="104" width="24" height="44" rx="12" fill="#ffb27a"/><path d="M46 138a12 12 0 0 0 24 0z" fill="#ffe3cc"/></svg>
+      <div class="stack"><div class="tcard"><div class="curve"><img src="img/kitchen.jpg" alt=""></div><div class="tbody"><strong>Next task</strong>Kitchen</div>
+        <div class="three"><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></i>Details</div><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i>Later</div><div class="y"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Done</div></div></div></div>
     </div>
   </header>
 
   <div class="two">
-    <section class="card">
+    <section class="panel a">
       <h2>Who it's for</h2>
       <p>Cat owners handing over to a stranger for the first time, and the sitter staying in their home.</p>
     </section>
-    <section class="card">
+    <section class="panel b">
       <h2>The problem</h2>
       <p>Instructions are spoken, sometimes with short video clips. Details such as where the litter is or how much to give at breakfast stay vague, so the sitter texts the owner.</p>
     </section>
   </div>
 
-  <section class="card">
+  <section class="what">
     <h2>What it does</h2>
     <ol>
-      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><div><h3>Organises your notes</h3><p>Type, paste or dictate. AI sorts your words into tasks, rooms and other sections.</p></div></li>
-      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><h3>Asks what's unclear</h3><p>AI asks up to five questions about anything vague or forgotten. You edit and approve the guide.</p></div></li>
-      <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h3>Guides your sitter</h3><p>They see the next task first, and the room where it happens.</p></div></li>
+      <li><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><h3>Listens to you</h3><p>Answer a few questions out loud or by typing, or paste your notes. AI sorts your words into tasks, rooms and other sections.</p></li>
+      <li><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Asks what's unclear</h3><p>AI asks up to five questions about anything vague or forgotten. You check the guide stop by stop, then approve it.</p></li>
+      <li><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><h3>Guides your sitter</h3><p>They see the next task first, and the room it happens in. Swipe when it's done.</p></li>
     </ol>
-    <p class="small">The Handover helps catch vague and commonly forgotten details. It never claims a guide is complete.</p>
+    <p class="small">The Handover helps catch vague and commonly forgotten details. It never claims a guide is complete. Talking works in some browsers, such as Chrome, and not for everyone. You can always type instead.</p>
   </section>
 
-  <p class="small">Sample photos from Unsplash: <a href="https://unsplash.com/photos/FJtCwcj-IBA">Ana Soares</a>, <a href="https://unsplash.com/photos/YABErdnJPGc">Sosey Interiors</a>, <a href="https://unsplash.com/photos/pYqXT6hoRbQ">Aleksandra Dementeva</a>, <a href="https://unsplash.com/photos/1Ge_48lDhl0">Taylor Friehl</a> and <a href="https://unsplash.com/photos/rI0-hNQTN4M">Clay Banks</a>.</p>
+  <p class="small">Sample photo by <a href="https://unsplash.com/photos/YABErdnJPGc">Sosey Interiors</a> on Unsplash.</p>
 </main>
 </body>
 </html>
