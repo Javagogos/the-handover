@@ -58,7 +58,8 @@ One cat, one home.
 | Task links | A task links to its room where one is known |
 | Other sections | About the cat, and local area as a plain list if the owner mentions it |
 | Emergency help | Reachable from every screen |
-| Gaps | A skipped question shows "Not provided: ask the owner". Nothing blocks approval |
+| Gaps | A skipped question shows "Not provided: ask the owner", beside the owner's original words if there are any. Nothing blocks approval |
+| Unclear days | A task whose days are unclear goes under "Check with the owner first", never as the next task. A task with no days given shows every day, and the owner is told this in review |
 
 ## 6. Left out
 
@@ -94,6 +95,8 @@ Target WCAG 2.2 AA. This release will be checked, but not formally certified.
 - Animation is short, never blocks a tap, and turns off for reduced motion
 - Screen readers are told the next task and when the day is finished
 
+**Style:** warm and understated, like a hospitality guide: linen, sage, forest green and a little peach, with Fraunces headings and DM Sans text. Light only. No photos yet. The house is kept as a simple room picker, not yet confirmed against the request to avoid decorative illustration.
+
 ## 10. Testing success
 
 **AI check, first run (Milo): failed.** The target was four of five planted gaps, including one forgotten. It found 3 of 3 vague and 0 of 2 forgotten, with no invented facts found. Live AI worked, in 9 seconds.
@@ -103,6 +106,8 @@ Target WCAG 2.2 AA. This release will be checked, but not formally certified.
 - Bundled questions do not count
 - No facts are invented
 - If it fails, the demo focuses on vague gaps and treats forgotten ones as a bonus
+
+**Full journey with live AI (Milo):** the product owner tried it from notes to the end of day scene and reported it all good. The AI's questions were not saved or scored, and Juno has not been tried, so this version has not yet been checked against the AI target.
 
 **Sitter check:** three people each use the guide for five tasks. One task has an answer that is deliberately missing.
 - Each person completes at least four without asking the owner

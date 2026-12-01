@@ -1,12 +1,10 @@
 <title>The Handover</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@500;600&display=swap">
 <style>
-/* Layout: one calm column. A small house in the header lights a window for each step the owner finishes */
-:root{--bg:#eaf0f6;--surface:#fff;--fg:#16233b;--muted:#4a5a76;--line:#7d8ca6;--ink:#24407a;--on-ink:#fff;--lamp:#ffc24b;--dim:#b9c6d8;--wall:#3a5488;--warn:#8a3208;--ok:#17603f;
---body:"Atkinson Hyperlegible",system-ui,sans-serif;--head:"Bricolage Grotesque",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2e;--surface:#1a2740;--fg:#eef3fb;--muted:#b4c1d8;--line:#6f82a5;--ink:#a9c4ff;--on-ink:#0e1a33;--lamp:#ffc95c;--dim:#33456a;--wall:#4b659b;--warn:#ffb48c;--ok:#8fdcb4;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101a2e;--surface:#1a2740;--fg:#eef3fb;--muted:#b4c1d8;--line:#6f82a5;--ink:#a9c4ff;--on-ink:#0e1a33;--lamp:#ffc95c;--dim:#33456a;--wall:#4b659b;--warn:#ffb48c;--ok:#8fdcb4;color-scheme:dark}
+/* Layout: one quiet editorial column on linen. Forest carries actions, peach marks the next room. Light only, by choice */
+:root{color-scheme:light;--bg:#F7F5EF;--surface:#FCFBF8;--card:#FCFBF8;--sage:#DFE7DC;--fg:#252A27;--muted:#515A54;--line:#78837B;--edge:#D5DACF;--ink:#284B40;--on-ink:#F7F5EF;--peach:#EBC3A7;--lamp:#EBC3A7;--dim:#DFE7DC;--wall:#5b7a6d;--warn:#8a3208;--ok:#284B40;
+--body:"DM Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:1.0625rem/1.55 var(--body)}
 .page{max-width:44rem;margin-inline:auto;padding-block:1.5rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.75rem}
@@ -14,8 +12,8 @@ body{background:var(--bg);color:var(--fg);font:1.0625rem/1.55 var(--body)}
 main{display:grid;gap:1.25rem}
 h1,h2,h3,p,ul,fieldset{margin:0}
 h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance}
-h1{font-size:1.25rem}h2{font-size:2rem}h3{font-size:1.3rem}
-h2:focus{outline:none}
+h1{font-size:1.3rem}h2{font-size:2.4rem;font-weight:500}h3{font-size:1.5rem;font-weight:500}
+[tabindex="-1"]:focus{outline:none}
 .top{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
 .top svg{width:84px;height:64px;flex:none}
 .win{fill:var(--dim);transition:fill .4s}.win.on{fill:var(--lamp)}
@@ -32,16 +30,58 @@ button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .cards{display:grid;gap:1rem}
-.card{background:var(--surface);border-radius:14px;padding:1.1rem;display:grid;gap:.8rem;min-width:0}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:1.25rem;display:grid;gap:.8rem;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:1rem}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
 details p{overflow-wrap:anywhere}
 .sec{display:grid;gap:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.eyebrow{font-size:1rem;color:var(--muted)}
+.preview{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:.5rem}
+.sit{padding-bottom:5rem}
+.next{background:var(--ink);color:var(--on-ink);border-radius:20px;padding:1.5rem;display:grid;gap:1.1rem}
+.next h3{font-size:1.9rem}
+.next .eyebrow{color:var(--sage)}
+.next dl,.facts dl{margin:0;display:grid;gap:.6rem}
+.next dt{font-size:1rem;color:var(--sage)}.next dd{margin:0}
+.next button{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.next button.quiet{background:transparent;color:var(--on-ink);border-color:var(--sage)}
+.next :focus-visible{outline-color:var(--peach)}
+.list{list-style:none;padding:0;margin:0;display:grid}
+.list>li{border-bottom:1px solid var(--edge)}
+.tick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:start;padding:1rem 0;margin:0;font-weight:400;cursor:pointer}
+.tick input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ink)}
+.tick strong{display:block}
+.done{font-weight:700;color:var(--ink)}
+.link{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--fg);padding:1rem 0;font-weight:400;min-height:64px}
+.link strong{display:block}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.house{display:grid;gap:.75rem;border-radius:20px;background:var(--sage);padding:1.25rem;transition:background-color .6s,color .6s}
+.roof{display:block;width:100%;height:44px;fill:var(--ink)}
+.rooms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:-.75rem}
+.room{grid-column:span 2;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:92px;padding:.5rem .25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;font-size:1rem;font-weight:400;transition:background-color .6s,color .6s;min-width:0}
+.room.wide{grid-column:span 3}
+.room.full{grid-column:span 6;min-height:64px}
+.room.lit{background:var(--peach);border:2px solid var(--ink);font-weight:700}
+.room small{font-size:.9375rem;font-weight:700}
+.house.evening{background:var(--ink);color:var(--on-ink)}
+.house.evening .roof{fill:var(--sage)}
+.house.evening .room{background:#35594d;color:var(--on-ink);border-color:var(--sage)}
+.house.evening .room.lit{background:var(--peach);color:var(--fg)}
+.house.evening .muted{color:var(--sage)}
+.house.evening :focus-visible{outline-color:var(--peach)}
+.nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:center;z-index:5}
+.nav button{flex:1;max-width:12rem;border:0;border-radius:0;background:transparent;color:var(--fg);font-size:.9375rem;white-space:nowrap;font-weight:400;min-height:64px;padding:.4rem 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;border-top:3px solid transparent}
+.nav button[aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--ink)}
+.np{color:var(--warn);font-weight:700}
+.next .np{color:var(--peach)}
+.factlist{list-style:none;margin:0;padding:0;display:grid}
+.factlist li{padding:1rem 0;border-bottom:1px solid var(--edge);display:grid;gap:.4rem;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div class="page">
-  <header class="top">
+  <header class="top" id="top">
     <svg viewBox="0 0 84 64" aria-hidden="true"><path d="M4 28 42 4l38 24v4H4z" fill="var(--ink)"/><rect x="10" y="32" width="64" height="30" fill="var(--wall)"/><rect class="win" x="16" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="35.500" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="55" y="39" width="13" height="14" rx="1.5"/></svg>
     <div><h1>The Handover</h1><p class="muted" id="step"></p></div>
   </header>
@@ -68,7 +108,7 @@ function normalise(raw, notes) {
     if (!str(t.what)) return;
     const id = "t" + i; if (str(t.id)) ids[str(t.id)] = id;
     const src = arr(t.sources).map(s => str(s, 1000)).filter(Boolean);
-    tasks.push({ id, what: str(t.what), howMuch: str(t.howMuch), when: str(t.when), days: str(t.days), room: pick(t.room, ROOMS, ""), where: str(t.where), src, check: !src.length || !src.every(found), gaps: [] });
+    tasks.push({ id, what: str(t.what), howMuch: str(t.howMuch), when: str(t.when), days: str(t.days), room: pick(t.room, ROOMS, ""), where: str(t.where), src, check: !src.length || !src.every(found), gaps: {} });
   });
   arr(raw.facts).slice(0, 80).map(obj).forEach((f, i) => {
     if (!str(f.text)) return;
@@ -98,7 +138,7 @@ function applyAnswers(guide) {
     const t = g.tasks.find(x => x.id === q.target), f = g.facts.find(x => x.id === q.target);
     if (t && q.field) {
       if (a) { t[q.field] = a; if (q.field === "where") t.room = roomIn(a) || t.room; }
-      else { t[q.field] = ""; t.gaps.push(q.field); }
+      else t.gaps[q.field] = t[q.field];
     } else if (f) {
       if (a) f.detail = a; else f.gap = true;
     } else {
@@ -109,7 +149,64 @@ function applyAnswers(guide) {
   return g;
 }
 
-const gapCount = g => g.tasks.reduce((c, t) => c + t.gaps.filter(k => !t[k].trim()).length, 0) + g.facts.filter(f => f.gap && !(f.label ? f.text : f.detail).trim()).length;
+const gapCount = g => g.tasks.reduce((c, t) => c + Object.keys(t.gaps).filter(k => isOpen(t, k)).length, 0) + g.facts.filter(f => f.gap && !(f.label ? f.text : f.detail).trim()).length;
+const NP = "Not provided: ask the owner";
+const WD = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MO = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const isOpen = (t, k) => k in t.gaps && t[k] === t.gaps[k];   // a gap closes once the owner changes the words
+const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+// Reads dates such as "Monday 14 to Friday 18 December". Returns null when it can't be sure.
+function stayDays(text, now) {
+  const re = /(?:\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+)?\b(\d{1,2})(?:st|nd|rd|th)?\b(?:\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)?/gi;
+  const m = [...String(text).matchAll(re)].map(x => ({ wd: x[1] ? WD.indexOf(x[1].toLowerCase()) : -1, d: +x[2], mo: x[3] ? MO.indexOf(x[3].toLowerCase()) : -1 }));
+  if (!m.length || m.length > 2) return null;
+  const a = m[0], b = m[1] || m[0], am = a.mo >= 0 ? a.mo : b.mo, bm = b.mo >= 0 ? b.mo : am;
+  if (am < 0) return null;
+  const y = now.getFullYear();
+  for (const yr of [y, y + 1, y - 1]) {
+    const s = new Date(yr, am, a.d), e = new Date(bm < am ? yr + 1 : yr, bm, b.d);
+    if (s.getMonth() !== am || e.getMonth() !== bm || e < s) continue;
+    if ((a.wd >= 0 && s.getDay() !== a.wd) || (b.wd >= 0 && e.getDay() !== b.wd)) continue;
+    const out = [];
+    for (let d = new Date(s); d <= e && out.length < 61; d.setDate(d.getDate() + 1)) out.push({ key: dayKey(d), wd: d.getDay(), label: `${WDL[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}` });
+    if (out.length && out.length < 61) return out;
+  }
+  return null;
+}
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const weekDays = () => [1, 2, 3, 4, 5, 6, 0].map(w => ({ key: "wd" + w, wd: w, label: WDL[w] }));
+
+// "yes" today, "no" not today, or "check" when the guide doesn't say clearly enough.
+function dueOn(t, wd) {
+  if (isOpen(t, "days")) return "check";
+  const s = norm(t.days);
+  if (!s) return "yes";
+  if (/\b(other|alternate|second|third|few|some)\b|except|unless|not /.test(s)) return "check";
+  const hits = WD.map((w, i) => new RegExp("\\b" + w + "(s|day|days|sday|sdays|nesday|nesdays|rs|rsday|rsdays|urday|urdays)?\\b").test(s) ? i : -1).filter(i => i >= 0);
+  if (/\b(to|until|till|from|through)\b|\d\s*[-–]|day\s*[-–]/.test(s) && hits.length) return "check";
+  if (hits.length) return hits.includes(wd) ? "yes" : "no";
+  if (/every ?day|each day|daily|once a day|(every|each) (morning|evening|night|afternoon)/.test(s)) return "yes";
+  return "check";
+}
+
+// Used only to put tasks in order. It is never shown.
+function orderOf(t, all, deep) {
+  const s = norm(t.when);
+  const c = s.match(/\b(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)\b/) || s.match(/\b(\d{1,2})[.:](\d{2})\b/);
+  if (c) { let hr = +c[1] % (c[3] ? 12 : 24); if (c[3] === "pm") hr += 12; return hr * 60 + (+c[2] || 0); }
+  const meal = s.match(/(before|with|after)\s+(?:\w+\s+)?(breakfast|lunch|dinner)/);
+  if (meal && !deep) {
+    const o = all.find(x => x !== t && norm(x.what).includes(meal[2]) && orderOf(x, all, true) < 1440);
+    if (o) return orderOf(o, all, true) + { before: -1, with: 0.5, after: 1 }[meal[1]];
+  }
+  const w = [["breakfast", 480], ["morning", 540], ["lunch", 750], ["midday", 720], ["afternoon", 900], ["dinner", 1080], ["evening", 1140], ["bedtime", 1290], ["night", 1260]].find(x => s.includes(x[0]));
+  return w ? w[1] : 1440;
+}
+function dayPlan(g, wd) {
+  const sorted = g.tasks.filter(t => t.what.trim()).map((t, i) => ({ t, i, o: orderOf(t, g.tasks) })).sort((a, b) => a.o - b.o || a.i - b.i).map(x => x.t);
+  return { todo: sorted.filter(t => dueOn(t, wd) === "yes"), check: sorted.filter(t => dueOn(t, wd) === "check") };
+}
 /* ---------- End of data rules ---------- */
 
 const MILO = `Hi Robin! Thanks so much for staying with Milo from Monday 14 to Friday 18 December. He's six, grey, very chatty and completely food driven.
@@ -159,8 +256,10 @@ const COPY = {
 
 /* ---------- Page ---------- */
 const KEY = "handover-v1";
-let S = { step: 1, notes: "", guide: null, approved: null, premade: false };
+let S = { step: 1, notes: "", guide: null, approved: null, premade: false, view: "owner", screen: "today", room: "", day: "", ticks: {} };
 try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.step) S = Object.assign(S, saved); } catch (e) {}
+// Drafts saved by the first version kept gaps as a list
+[S.guide, S.approved].forEach(g => g && g.tasks.forEach(t => { if (Array.isArray(t.gaps)) t.gaps = Object.fromEntries(t.gaps.map(k => [k, ""])); }));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const app = document.getElementById("app");
 const say = (t, cls) => { const s = document.getElementById("status"); s.textContent = t; s.className = cls || ""; };
@@ -189,6 +288,9 @@ function heading(t) { return h("h2", { tabIndex: -1 }, t); }
 const premadeBanner = () => S.premade && h("p", { cls: "banner" }, "Pre-made sample. This result was written by hand and is not live AI.");
 
 function render(focus) {
+  const inSitter = S.view === "sitter" && !!S.approved;
+  document.getElementById("top").hidden = inSitter;
+  if (inSitter) { const st = document.getElementById("status"); if (!st.textContent) st.className = "vh"; app.replaceChildren(...sitter().filter(Boolean)); if (focus) { scrollTo(0, 0); const t = app.querySelector("h2"); if (t) t.focus(); } return; }
   document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < S.step - 1 || (i === 2 && !!S.approved && S.step === 3)));
   document.getElementById("step").textContent = `Step ${S.step} of 3: ${["Tell us", "Fill the gaps", "Review and approve"][S.step - 1]}`;
   app.replaceChildren(...[capture, gaps, review][S.step - 1]().filter(Boolean));
@@ -213,7 +315,7 @@ function capture() {
       const raw = await sample.json(RULES + "\n\n<notes>\n" + S.notes.slice(0, 20000) + "\n</notes>", { cache: false, signal: mine.signal });
       const g = normalise(raw, S.notes);
       if (!g.tasks.length && !g.facts.length) throw { code: "invalid_json" };
-      S.guide = g; S.approved = null; S.premade = false; go(g.questions.length ? 2 : 3);
+      S.guide = g; S.approved = null; S.premade = false; S.ticks = {}; S.day = ""; go(g.questions.length ? 2 : 3);
     } catch (e) {
       const code = e && e.code;
       say(code === "absent" ? "Live AI is not available here. Open this page on claude.ai while signed in." : COPY[code] || "That did not work. Your notes are still here. Try once more.", "warn");
@@ -231,7 +333,7 @@ function capture() {
     fallback
   ];
 }
-function usePremade() { S.notes = MILO; S.guide = normalise(PREMADE, MILO); S.approved = null; S.premade = true; go(2); }
+function usePremade() { S.notes = MILO; S.guide = normalise(PREMADE, MILO); S.approved = null; S.premade = true; S.ticks = {}; S.day = ""; go(2); }
 
 function gaps() {
   const g = S.guide, count = h("p", { cls: "muted" });
@@ -259,12 +361,12 @@ function removeBtn(list, x, name) {
   } }, "Remove");
 }
 function review() {
-  const g = S.guide, state = h("p", {}), btn = h("button", { type: "button" });
+  const g = S.guide, state = h("p", {}), btn = h("button", { type: "button" }), view = h("button", { type: "button", cls: "quiet", onclick: () => showSitter("today") }, "View as sitter");
   const upd = () => {
     const same = S.approved && JSON.stringify(S.approved) === JSON.stringify(g), n = gapCount(g);
     state.className = same ? "ok" : "";
     state.textContent = same ? "Approved. This is the version your sitter will see." : (S.approved ? "You have changes your sitter won't see until you approve again. " : "Your sitter sees nothing until you approve. ") + (n ? `${n} ${n === 1 ? "gap" : "gaps"} will show as “Not provided: ask the owner”.` : "");
-    btn.textContent = same ? "Approved" : S.approved ? "Approve changes" : "Approve this guide"; btn.disabled = !!same; save(); if (!same && document.getElementById("status").textContent === "Guide approved.") say("");
+    btn.textContent = same ? "Approved" : S.approved ? "Approve changes" : "Approve this guide"; btn.disabled = !!same; view.hidden = !S.approved; save(); if (!same && document.getElementById("status").textContent === "Guide approved.") say("");
     document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < 2 || !!S.approved));
   };
   btn.onclick = () => { S.approved = JSON.parse(JSON.stringify(g)); upd(); say("Guide approved."); };
@@ -272,7 +374,7 @@ function review() {
   const gapHint = on => on ? { hint: "If left blank: “Not provided: ask the owner”.", hintCls: "warn" } : {};
   const taskCard = t => h("div", { cls: "card" },
     field("Task", t.what, set(t, "what"), { id: t.id + "what" }), checkNote(t),
-    h("div", { cls: "grid" }, Object.entries(FIELDS).map(([k, l]) => field(l, t[k], set(t, k), Object.assign({ id: t.id + k }, gapHint(t.gaps.includes(k)))))),
+    h("div", { cls: "grid" }, Object.entries(FIELDS).map(([k, l]) => field(l, t[k], set(t, k), Object.assign({ id: t.id + k }, k in t.gaps ? { hint: "Skipped question. Unless you change this, your sitter is told to ask you.", hintCls: "warn" } : k === "days" ? { hint: "If left blank, this shows every day." } : {})))),
     field("Room", t.room, set(t, "room"), { id: t.id + "room", options: [""].concat(ROOMS) }),
     sourceBox(t), h("div", {}, removeBtn(g.tasks, t, t.what)));
   const factCard = f => h("div", { cls: "card" },
@@ -289,16 +391,170 @@ function review() {
       field("Cat's name", g.cat.name, set(g.cat, "name"), { id: "catname" }), field("Where they sleep", g.cat.sleeps, set(g.cat, "sleeps"), { id: "catsleep" }),
       field("Sitter's name", g.stay.sitter, set(g.stay, "sitter"), { id: "sitter" }), field("Dates", g.stay.dates, set(g.stay, "dates"), { id: "dates" })))),
     h("section", { cls: "sec" }, h("h3", {}, `Tasks (${g.tasks.length})`), g.tasks.map(taskCard),
-      h("div", {}, h("button", { type: "button", cls: "quiet", onclick: () => add(g.tasks, { id: newId(), what: "", howMuch: "", when: "", days: "", room: "", where: "", src: [], check: false, gaps: [] }) }, "Add a task")))
+      h("div", {}, h("button", { type: "button", cls: "quiet", onclick: () => add(g.tasks, { id: newId(), what: "", howMuch: "", when: "", days: "", room: "", where: "", src: [], check: false, gaps: {} }) }, "Add a task")))
   ];
   SECTIONS.forEach(sec => {
     const items = g.facts.filter(f => f.section === sec);
     out.push(h("section", { cls: "sec" }, h("h3", {}, sec), items.length ? items.map(factCard) : h("p", { cls: "muted" }, "Nothing here yet."),
       h("div", {}, h("button", { type: "button", cls: "text", "aria-label": "Add to " + sec, onclick: () => add(g.facts, { id: newId(), section: sec, label: "", text: "", detail: "", src: [], check: false, gap: false }) }, "Add to this section"))));
   });
-  out.push(h("div", { cls: "card" }, state, h("div", { cls: "row" }, btn, h("button", { type: "button", cls: "quiet", onclick: () => go(1) }, "Back to notes"))));
+  out.push(h("div", { cls: "card" }, state, h("div", { cls: "row" }, btn, view, h("button", { type: "button", cls: "quiet", onclick: () => go(1) }, "Back to notes"))));
   upd();
   return out;
+}
+/* ---------- Sitter ---------- */
+// Line icons from Lucide (ISC licence)
+const ICON = {
+  today: ["m3 17 2 2 4-4", "m3 7 2 2 4-4", "M13 6h8", "M13 12h8", "M13 18h8"],
+  home: ["M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
+  help: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
+  next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
+  "About the cat": ["M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z", "M8 14v.5", "M16 14v.5", "M11.25 16.25h1.5L12 17l-.75-.75Z"],
+  "Local area": ["M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0", "M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
+  "Kitchen": ["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"],
+  "Living room": ["M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3", "M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z", "M4 18v2", "M20 18v2"],
+  "Bedroom": ["M2 4v16", "M2 8h18a2 2 0 0 1 2 2v10", "M2 17h20", "M6 8v9"],
+  "Bathroom": ["M10 4 8 6", "M17 19v2", "M2 12h20", "M7 19v2", "M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"],
+  "Hallway": ["M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14", "M2 20h20", "M14 12v.01"],
+  "Other places": ["M5 12h.01", "M12 12h.01", "M19 12h.01"]
+};
+function icon(name) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
+  (ICON[name] || []).forEach(d => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); s.append(p); });
+  return s;
+}
+const G = () => S.approved;
+const days = () => stayDays(G().stay.dates, new Date()) || weekDays();
+function currentDay() {
+  const list = days(), now = new Date();
+  return list.find(d => d.key === S.day) || list.find(d => d.key === dayKey(now) || d.key === "wd" + now.getDay()) || list[0];
+}
+const ticks = () => { const k = currentDay().key; if (!S.ticks[k]) S.ticks[k] = {}; return S.ticks[k]; };
+const nextTask = () => dayPlan(G(), currentDay().wd).todo.find(t => !ticks()[t.id]);
+const catName = () => G().cat.name.trim() || "the cat";
+const sectionName = s => s === "About the cat" ? "About " + catName() : s;
+const np = t => h("span", { cls: "np" }, t || NP);
+
+function showSitter(screen, room) { S.view = "sitter"; S.screen = screen; S.room = room || ""; save(); say("", "vh"); render(true); }
+function leaveSitter() { S.view = "owner"; S.step = 3; save(); say(""); render(true); }
+
+function setTick(t, on, focusId) {
+  ticks()[t.id] = on; save();
+  const n = nextTask();
+  render();
+  say(on ? (n ? `Done. Next: ${n.what}.` : "Today's list is done.") : `${t.what}: not done.`, "vh");
+  const f = document.getElementById(focusId); if (f) f.focus();
+}
+
+// The details a task needs, with visible gaps.
+function details(t, withDays) {
+  const rows = [];
+  ["when", "howMuch", "where"].concat(withDays ? ["days"] : []).forEach(k => {
+    const open = isOpen(t, k), v = t[k].trim();
+    if (!v && !open) return;
+    rows.push([k === "where" ? "Where" : FIELDS[k], v, open]);
+  });
+  return rows;
+}
+const value = (v, open) => open ? (v ? [v + ". ", np("Exact detail not provided: ask the owner")] : [np()]) : [v];
+
+function nextCard(t) {
+  const room = t.room;
+  return h("section", { cls: "next", "aria-labelledby": "nexth" },
+    h("p", { cls: "eyebrow" }, "Next" + (t.when.trim() ? " · " + t.when : "")),
+    h("h3", { id: "nexth", tabIndex: -1 }, t.what),
+    h("dl", {}, details(t).filter(r => r[0] !== "When" || r[2]).map(r => h("div", {}, h("dt", {}, r[0]), h("dd", {}, value(r[1], r[2]))))),
+    h("div", { cls: "row" }, h("button", { type: "button", id: "markdone", onclick: () => setTick(t, true, nextAfter(t) ? "markdone" : "dayend") }, "Mark as done"),
+      room && h("button", { type: "button", cls: "quiet", onclick: () => showSitter("room", room) }, room === "Other places" ? "See other places" : "See the " + room.toLowerCase())));
+}
+const nextAfter = t => dayPlan(G(), currentDay().wd).todo.find(x => x !== t && !ticks()[x.id]);
+
+function tickRow(t, withDays, brief) {
+  const id = "tick-" + t.id, on = !!ticks()[t.id];
+  const box = h("input", { type: "checkbox", id, checked: on }); box.onchange = () => setTick(t, box.checked, id);
+  const rows = details(t, withDays);
+  const meta = brief ? (on ? [] : [h("span", { cls: "muted", style: "display:block" }, [t.when, t.howMuch, t.room || t.where].map(x => x.trim()).filter(Boolean).join(" \u00b7 ")),
+      rows.filter(r => r[2]).map(r => h("span", { cls: "np", style: "display:block" }, `${r[0]}: ${NP}`))]).flat()
+    : rows.map(r => h("span", { cls: "muted", style: "display:block" }, r[0] + ": ", value(r[1], r[2])));
+  return h("li", {}, h("label", { cls: "tick", htmlFor: id }, box, h("span", {}, h("strong", {}, t.what), meta, !brief && t.room && h("span", { cls: "muted", style: "display:block" }, "Room: " + t.room)), h("span", { cls: "done" }, on ? "Done" : "")));
+}
+
+function house(next, finished) {
+  const sleepRoom = finished ? roomIn(G().cat.sleeps) : "";
+  const lit = finished ? sleepRoom : next && next.room;
+  const line = finished ? (G().cat.sleeps.trim() ? `${catName()} sleeps here: ${G().cat.sleeps}` : "All settled for the night.")
+    : !next ? "There is nothing on today's list." : next.room ? `Next task: ${next.room}` : "The next task has no room given, so no room is lit.";
+  const roof = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  roof.setAttribute("viewBox", "0 0 100 20"); roof.setAttribute("preserveAspectRatio", "none"); roof.setAttribute("class", "roof"); roof.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", "M0 20 50 0l50 20z"); roof.append(p);
+  return h("section", { cls: "house" + (finished ? " evening" : ""), "aria-labelledby": "househ" },
+    h("h3", { id: "househ" }, finished ? "Evening at home" : "Around the home"),
+    h("p", {}, line), h("div", {}, roof),
+    h("div", { cls: "rooms" }, ROOMS.map((r, i) => h("button", { type: "button", cls: "room" + (i < 2 ? " wide" : i === 5 ? " full" : "") + (lit === r ? " lit" : ""), onclick: () => showSitter("room", r) },
+      icon(finished && lit === r ? "About the cat" : r), h("span", {}, r), lit === r && h("small", {}, finished ? "Sleeps here" : "Next")))));
+}
+
+function today() {
+  const g = G(), day = currentDay(), plan = dayPlan(g, day.wd), done = plan.todo.filter(t => ticks()[t.id]).length, next = nextTask(), finished = plan.todo.length > 0 && !next;
+  const sel = h("select", { id: "day" }, days().map(d => h("option", { value: d.key, selected: d.key === day.key }, d.label)));
+  sel.onchange = () => { S.day = sel.value; save(); render(); say("Showing " + currentDay().label, "vh"); const s = document.getElementById("day"); if (s) s.focus(); };
+  const waiting = plan.check.filter(t => !ticks()[t.id]).length;
+  return [
+    h("div", {}, h("p", { cls: "eyebrow" }, `You're looking after ${catName()}`), heading(g.stay.sitter.trim() ? `Hi ${g.stay.sitter.trim()}` : "Welcome")),
+    next ? nextCard(next) : h("section", { cls: "next" }, h("h3", { id: "dayend", tabIndex: -1 }, finished ? "That's everything on today's list" : "Nothing on today's list"),
+      waiting > 0 && h("p", {}, `${waiting} ${waiting === 1 ? "task needs" : "tasks need"} checking with the owner.`)),
+    finished && house(next, true),
+    h("section", { cls: "sec" }, h("div", {}, h("label", { htmlFor: "day" }, "Day"), sel),
+      h("div", {}, h("h3", {}, "To do"), h("p", { cls: "muted" }, `${done} of ${plan.todo.length} done`)),
+      h("ul", { cls: "list" }, plan.todo.map(t => tickRow(t, false, true)))),
+    plan.check.length > 0 && h("section", { cls: "sec" }, h("h3", {}, "Check with the owner first"), h("p", {}, "The guide doesn't say clearly which days these are for."),
+      h("ul", { cls: "list" }, plan.check.map(t => tickRow(t, true)))),
+    !finished && house(next, false)
+  ].filter(Boolean);
+}
+
+function factItems(list) {
+  return h("ul", { cls: "factlist" }, list.map(f => {
+    const open = f.gap && !(f.label ? f.text : f.detail).trim();
+    const nums = (f.text + " " + f.detail).match(/\+?\d(?:[ -]?\d){8,13}/g) || [];
+    return h("li", {}, f.label && h("strong", {}, f.label),
+      f.text.trim() && h("span", {}, f.text), f.detail.trim() && h("span", {}, f.detail), open && np(f.label ? NP : "Exact detail not provided: ask the owner"),
+      nums.map(n => h("span", {}, h("button", { type: "button", cls: "quiet", onclick: async () => { try { await navigator.clipboard.writeText(n); say(n + " copied.", "ok"); } catch (e) { say("Copying is blocked here. Select the number instead.", "warn"); } } }, "Copy " + n))));
+  }));
+}
+const usable = f => f.text.trim() || f.detail.trim() || f.gap;
+const inSection = s => G().facts.filter(f => f.section === s && usable(f));
+const openBtn = (name, sub, go) => h("li", {}, h("button", { type: "button", cls: "link", onclick: go }, icon(name), h("span", {}, h("strong", {}, sectionName(name)), h("span", { cls: "muted" }, sub)), icon("next")));
+const things = n => n ? `${n} ${n === 1 ? "thing" : "things"} to know` : "Nothing added";
+
+function homeScreen() {
+  return [heading("Good to know"), h("p", {}, "How things work and where to find them. Your tasks are under Today."),
+    h("ul", { cls: "list" }, openBtn("About the cat", things(inSection("About the cat").length), () => showSitter("section", "About the cat")),
+      inSection("Local area").length > 0 && openBtn("Local area", things(inSection("Local area").length), () => showSitter("section", "Local area"))),
+    h("section", { cls: "sec" }, h("h3", {}, "Rooms"), h("ul", { cls: "list" }, ROOMS.map(r => openBtn(r, things(inSection(r).length), () => showSitter("room", r)))))];
+}
+function placeScreen() {
+  const r = S.room, isRoom = S.screen === "room", facts = inSection(r), day = currentDay(), plan = dayPlan(G(), day.wd);
+  const jobs = isRoom ? plan.todo.filter(t => t.room === r) : [], chk = isRoom ? plan.check.filter(t => t.room === r) : [];
+  return [h("div", {}, h("button", { type: "button", cls: "text", onclick: () => showSitter(isRoom ? "today" : "home") }, isRoom ? "Back to Today" : "Back to Good to know")),
+    heading(sectionName(r)),
+    h("section", { cls: "sec" }, h("h3", {}, "Good to know"), facts.length ? factItems(facts) : h("p", {}, "The owner hasn't added anything here.")),
+    jobs.length > 0 && h("section", { cls: "sec" }, h("h3", {}, "To do here, " + day.label), h("ul", { cls: "list" }, jobs.map(t => tickRow(t)))),
+    chk.length > 0 && h("section", { cls: "sec" }, h("h3", {}, "Check with the owner first"), h("ul", { cls: "list" }, chk.map(t => tickRow(t, true))))];
+}
+function helpScreen() {
+  const f = inSection("Emergency help");
+  return [heading("Emergency help"), f.length ? factItems(f) : h("p", {}, np()), h("p", {}, "If something isn't in this guide, contact the owner.")];
+}
+function sitter() {
+  const body = { today, home: homeScreen, help: helpScreen, room: placeScreen, section: placeScreen }[S.screen] || today;
+  const tab = { room: "home", section: "home" }[S.screen] || S.screen || "today";
+  return [
+    h("div", { cls: "preview" }, h("span", {}, "Preview of your sitter's guide"), h("button", { type: "button", cls: "text", onclick: leaveSitter }, "Back to editing")),
+    premadeBanner(), h("div", { cls: "sit sec" }, body().filter(Boolean)),
+    h("nav", { cls: "nav", "aria-label": "Guide" }, [["today", "Today"], ["home", "Good to know"], ["help", "Emergency"]].map(([k, l]) => h("button", { type: "button", "aria-current": tab === k ? "page" : null, onclick: () => showSitter(k) }, icon(k), l)))
+  ];
 }
 if (S.step > 1 && !S.guide) S.step = 1;
 render();
