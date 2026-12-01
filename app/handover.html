@@ -1,88 +1,128 @@
 <title>The Handover</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@600;700&display=swap">
 <style>
-/* Layout: one quiet editorial column on linen. Forest carries actions, peach marks the next room. Light only, by choice */
-:root{color-scheme:light;--bg:#F7F5EF;--surface:#FCFBF8;--card:#FCFBF8;--sage:#DFE7DC;--fg:#252A27;--muted:#515A54;--line:#78837B;--edge:#D5DACF;--ink:#284B40;--on-ink:#F7F5EF;--peach:#EBC3A7;--lamp:#EBC3A7;--dim:#DFE7DC;--wall:#5b7a6d;--warn:#8a3208;--ok:#284B40;
---body:"DM Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
+/* Layout: white rounded cards on pale grey, serif headings, pastel icon circles, black bottom bar. Light only, by choice */
+:root{color-scheme:light;--bg:#eff1f5;--card:#fff;--fg:#17181f;--muted:#565b6b;--line:#80869a;--edge:#e3e6ee;--ink:#5546b8;--on-ink:#fff;--lav:#e6e3fb;--pink:#f8ddf6;--peach:#ffd9bb;--mint:#d3f1e1;--bar:#a42bc0;--black:#111217;--night:#1b1a33;--warn:#93330a;--ok:#1b6545;
+--body:"Inter",system-ui,sans-serif;--head:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:1.0625rem/1.55 var(--body)}
-.page{max-width:44rem;margin-inline:auto;padding-block:1.5rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.75rem}
+body{background:var(--bg);color:var(--fg);font:1.0625rem/1.5 var(--body)}
+.page{max-width:44rem;margin-inline:auto;padding-block:1.25rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.25rem}
 .page>*,main>*{min-width:0}
 main{display:grid;gap:1.25rem}
-h1,h2,h3,p,ul,fieldset{margin:0}
-h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance}
-h1{font-size:1.3rem}h2{font-size:2.4rem;font-weight:500}h3{font-size:1.5rem;font-weight:500}
+h1,h2,h3,p,ul,dl{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:1.35rem}h2{font-size:1.9rem}h3{font-size:1.35rem}
 [tabindex="-1"]:focus{outline:none}
 .top{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-.top svg{width:84px;height:64px;flex:none}
-.win{fill:var(--dim);transition:fill .4s}.win.on{fill:var(--lamp)}
+.top svg{width:72px;height:56px;flex:none}
+.win{fill:var(--lav);transition:fill .4s}.win.on{fill:#ffb27a}
 .muted{color:var(--muted)}.warn{color:var(--warn);font-weight:700}.ok{color:var(--ok);font-weight:700}
-.banner{border:2px solid var(--warn);border-radius:8px;padding:.75rem 1rem}
+.banner{border:2px solid var(--warn);border-radius:14px;padding:.75rem 1rem}
 label,.lab{display:block;font-weight:700;margin-bottom:.3rem}
-input,textarea,select{width:100%;min-height:44px;padding:.6rem .75rem;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+input,textarea,select{width:100%;min-height:46px;padding:.6rem .8rem;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:14px}
 textarea{resize:vertical;min-height:5rem}
-#notes{min-height:16rem}
-button{min-height:44px;padding:.65rem 1.2rem;font:700 1.0625rem var(--body);border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer}
+#notes{min-height:16rem;border-radius:22px;padding:1rem}
+button{min-height:46px;padding:.65rem 1.3rem;font:700 1.0625rem var(--body);border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer}
 button.quiet{background:transparent;color:var(--ink)}
 button.text{border-color:transparent;background:transparent;color:var(--ink);padding-inline:.4rem;text-decoration:underline}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .cards{display:grid;gap:1rem}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:1.25rem;display:grid;gap:.8rem;min-width:0}
+.card{background:var(--card);border-radius:22px;padding:1.25rem;display:grid;gap:.8rem;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem}
-.tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
 details p{overflow-wrap:anywhere}
-.sec{display:grid;gap:1rem}
+.sec{display:grid;gap:.9rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.eyebrow{font-size:1rem;color:var(--muted)}
-.preview{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:.5rem}
-.sit{padding-bottom:5rem}
-.next{background:var(--ink);color:var(--on-ink);border-radius:20px;padding:1.5rem;display:grid;gap:1.1rem}
-.next h3{font-size:1.9rem}
-.next .eyebrow{color:var(--sage)}
-.next dl,.facts dl{margin:0;display:grid;gap:.6rem}
-.next dt{font-size:1rem;color:var(--sage)}.next dd{margin:0}
-.next button{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-.next button.quiet{background:transparent;color:var(--on-ink);border-color:var(--sage)}
-.next :focus-visible{outline-color:var(--peach)}
-.list{list-style:none;padding:0;margin:0;display:grid}
-.list>li{border-bottom:1px solid var(--edge)}
-.tick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:start;padding:1rem 0;margin:0;font-weight:400;cursor:pointer}
-.tick input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ink)}
-.tick strong{display:block}
-.done{font-weight:700;color:var(--ink)}
-.link{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--fg);padding:1rem 0;font-weight:400;min-height:64px}
-.link strong{display:block}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.house{display:grid;gap:.75rem;border-radius:20px;background:var(--sage);padding:1.25rem;transition:background-color .6s,color .6s}
-.roof{display:block;width:100%;height:44px;fill:var(--ink)}
-.rooms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:-.75rem}
-.room{grid-column:span 2;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:92px;padding:.5rem .25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;font-size:1rem;font-weight:400;transition:background-color .6s,color .6s;min-width:0}
-.room.wide{grid-column:span 3}
-.room.full{grid-column:span 6;min-height:64px}
-.room.lit{background:var(--peach);border:2px solid var(--ink);font-weight:700}
-.room small{font-size:.9375rem;font-weight:700}
-.house.evening{background:var(--ink);color:var(--on-ink)}
-.house.evening .roof{fill:var(--sage)}
-.house.evening .room{background:#35594d;color:var(--on-ink);border-color:var(--sage)}
-.house.evening .room.lit{background:var(--peach);color:var(--fg)}
-.house.evening .muted{color:var(--sage)}
-.house.evening :focus-visible{outline-color:var(--peach)}
-.nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:center;z-index:5}
-.nav button{flex:1;max-width:12rem;border:0;border-radius:0;background:transparent;color:var(--fg);font-size:.9375rem;white-space:nowrap;font-weight:400;min-height:64px;padding:.4rem 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;border-top:3px solid transparent}
-.nav button[aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--ink)}
 .np{color:var(--warn);font-weight:700}
-.next .np{color:var(--peach)}
-.factlist{list-style:none;margin:0;padding:0;display:grid}
-.factlist li{padding:1rem 0;border-bottom:1px solid var(--edge);display:grid;gap:.4rem;overflow-wrap:anywhere}
+/* Photos */
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:1rem}
+.pick{display:grid;gap:.5rem;align-content:start}
+.thumb{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--lav);display:grid;place-items:center;color:var(--ink)}
+.pick button{width:100%;padding-inline:.5rem}
+/* Sitter */
+body:has(.nav) .page{padding-block-start:.25rem;gap:.75rem}
+.preview{display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:center;justify-content:space-between}
+.sitnote{font-size:1rem;color:var(--warn);font-weight:700}
+.sit{padding-bottom:6rem;gap:1.5rem}
+.hello{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center}
+.who{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font:700 1.5rem var(--head)}
+.hello h2{font-size:1.6rem;overflow-wrap:anywhere}
+.roundbtn{width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--fg);display:grid;place-items:center}
+.pet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
+.face{width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid #ffb27a;background:var(--peach);display:grid;place-items:center;color:#7a3d0c}
+.face .ic{width:34px;height:34px}
+.pet h3{display:flex;gap:.5rem;align-items:center;font-size:1.5rem}.pet h3 .ic{color:#b3520f}
+.days{display:flex;gap:.5rem;overflow-x:auto;padding:4px;margin:-4px}
+.days button{flex:1 0 auto;border:0;background:var(--bg);color:var(--fg);padding:.4rem .7rem;border-radius:16px;display:grid;line-height:1.25;min-height:58px;min-width:52px;text-align:center;font-weight:400}
+.days button[aria-pressed="true"]{background:var(--black);color:#fff;font-weight:700}
+.now{background:var(--lav);border-radius:24px;overflow:hidden;display:grid}
+.nowtext{padding:1.25rem;display:grid;gap:.85rem}
+.count{display:flex;align-items:baseline;gap:.2rem;font-size:1.1rem}.count b{font-size:2.1rem;line-height:1}
+.tally{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.meter{height:12px;background:#fff;border-radius:6px;padding:3px}.meter i{display:block;height:6px;border-radius:3px;background:var(--bar);transition:width .5s}
+.now dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.6rem 1rem}
+.now dt{color:#4b4a66}.now dd{margin:0;font-weight:700}
+.task{display:grid;gap:.75rem}
+.nowpic{height:170px;background:var(--peach);position:relative}
+.cap{position:absolute;left:.75rem;bottom:.75rem;background:var(--black);color:#fff;border-radius:999px;padding:.2rem .75rem;font-size:.9375rem}
+.face img{object-position:30% 50%}
+.room .pic,.hero,.thumb,.face{grid-template-rows:100%;grid-template-columns:100%}
+.room .pic img,.hero img,.thumb img,.nowpic img{object-position:50% 62%}
+a{color:var(--ink)}
+#markdone{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;width:100%}
+.ticked #markdone{background:var(--ok);border-color:var(--ok)}
+.ticked #markdone .ic path{stroke-dasharray:24;animation:draw .35s ease-out both}
+.now.evening{background:var(--night);color:#fff}
+.evening .np{color:var(--peach)}.evening button.text{color:#fff}.evening .meter{background:#3a3861}.evening .meter i{background:#ffb27a}
+.evening .nowpic{background:#2b2950}.evening .nowpic img{filter:brightness(.55)}
+.evening :focus-visible{outline-color:var(--peach)}
+.fresh .task{animation:rise .35s ease-out}
+.fresh.evening{animation:dusk 1.2s ease-in-out}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+@keyframes dusk{from{background:var(--lav)}to{background:var(--night)}}
+.list,.line,.factlist{list-style:none;margin:0;padding:.25rem 1.25rem;display:grid;background:var(--card);border-radius:22px}
+.list>li+li,.line>li+li,.factlist>li+li{border-top:1px solid var(--edge)}
+.slot,.tick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:1rem 0;margin:0;font-weight:400;cursor:pointer;min-height:72px}
+.tick{align-items:start}
+.slot strong,.tick strong,.link strong{display:block;font-family:var(--head);font-size:1.1rem}
+.dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:#3a2f86}
+.list li:nth-child(3n+2) .dot,.line li:nth-child(3n+2) .dot{background:var(--peach);color:#7a3d0c}
+.list li:nth-child(3n) .dot,.line li:nth-child(3n) .dot{background:var(--mint);color:#14573a}
+.slot input,.tick input{appearance:none;width:32px;height:32px;min-height:0;padding:0;margin:0;border:2px solid var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.slot input:checked,.tick input:checked{background:var(--ok);border-color:var(--ok)}
+.slot input:checked::after,.tick input:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+@media (forced-colors:active){.slot input,.tick input{appearance:auto}}
+.tag{font-weight:700;color:var(--ink)}.done{font-weight:700;color:var(--ok)}
+.link{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--fg);padding:1rem 0;font-weight:400;min-height:72px}
+.factlist li{padding:1rem 0;display:grid;gap:.45rem;overflow-wrap:anywhere}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.room{border:0;border-radius:22px;background:var(--card);color:var(--fg);padding:0 0 .9rem;overflow:hidden;display:grid;gap:.6rem;text-align:left;align-content:start;font-weight:400}
+.room .pic{height:104px;background:var(--lav);display:grid;place-items:center;color:#3a2f86;overflow:hidden}
+.room:nth-child(3n+2) .pic{background:var(--peach);color:#7a3d0c}.room:nth-child(3n) .pic{background:var(--mint);color:#14573a}
+.room .pic .ic{width:34px;height:34px}
+.room strong{font-family:var(--head);font-size:1.1rem;display:block}.room .txt{padding-inline:1rem}
+.room.lit{box-shadow:0 0 0 3px var(--ink)}
+.hero{height:230px;border-radius:24px;overflow:hidden;background:var(--lav);display:grid;place-items:center;color:#3a2f86}
+.hero .ic{width:56px;height:56px}
+.nav{position:fixed;inset:auto 0 0;background:var(--black);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:center;z-index:5}
+.nav button{flex:1;max-width:12rem;border:0;border-radius:0;background:transparent;color:#fff;font-size:.9375rem;white-space:nowrap;font-weight:400;min-height:70px;padding:.4rem 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.2rem}
+.nav .bub{width:48px;height:34px;display:grid;place-items:center}
+.nav [aria-current] .bub{width:54px;height:54px;margin-top:-28px;border-radius:50%;background:var(--black);border:4px solid var(--bg)}
+.nav [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nav :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media (min-width:700px){.now.pic{grid-template-columns:1.4fr 1fr}.nowpic{height:auto;min-height:100%;position:relative}.nowpic img{position:absolute;inset:0}.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{height:320px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div class="page">
   <header class="top" id="top">
-    <svg viewBox="0 0 84 64" aria-hidden="true"><path d="M4 28 42 4l38 24v4H4z" fill="var(--ink)"/><rect x="10" y="32" width="64" height="30" fill="var(--wall)"/><rect class="win" x="16" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="35.500" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="55" y="39" width="13" height="14" rx="1.5"/></svg>
+    <svg viewBox="0 0 84 64" aria-hidden="true"><path d="M4 28 42 4l38 24v4H4z" fill="var(--ink)"/><rect x="10" y="32" width="64" height="30" fill="#8478dc"/><rect class="win" x="16" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="35.500" y="39" width="13" height="14" rx="1.5"/><rect class="win" x="55" y="39" width="13" height="14" rx="1.5"/></svg>
     <div><h1>The Handover</h1><p class="muted" id="step"></p></div>
   </header>
   <p id="status" role="status"></p>
@@ -315,7 +355,7 @@ function capture() {
       const raw = await sample.json(RULES + "\n\n<notes>\n" + S.notes.slice(0, 20000) + "\n</notes>", { cache: false, signal: mine.signal });
       const g = normalise(raw, S.notes);
       if (!g.tasks.length && !g.facts.length) throw { code: "invalid_json" };
-      S.guide = g; S.approved = null; S.premade = false; S.ticks = {}; S.day = ""; go(g.questions.length ? 2 : 3);
+      g.photos = startPhotos(); S.guide = g; S.approved = null; S.premade = false; storePhotos(); S.ticks = {}; S.day = ""; go(g.questions.length ? 2 : 3);
     } catch (e) {
       const code = e && e.code;
       say(code === "absent" ? "Live AI is not available here. Open this page on claude.ai while signed in." : COPY[code] || "That did not work. Your notes are still here. Try once more.", "warn");
@@ -333,7 +373,7 @@ function capture() {
     fallback
   ];
 }
-function usePremade() { S.notes = MILO; S.guide = normalise(PREMADE, MILO); S.approved = null; S.premade = true; S.ticks = {}; S.day = ""; go(2); }
+function usePremade() { S.notes = MILO; const pg = normalise(PREMADE, MILO); pg.photos = startPhotos(); S.guide = pg; S.approved = null; S.premade = true; S.ticks = {}; S.day = ""; go(2); }
 
 function gaps() {
   const g = S.guide, count = h("p", { cls: "muted" });
@@ -369,7 +409,7 @@ function review() {
     btn.textContent = same ? "Approved" : S.approved ? "Approve changes" : "Approve this guide"; btn.disabled = !!same; view.hidden = !S.approved; save(); if (!same && document.getElementById("status").textContent === "Guide approved.") say("");
     document.querySelectorAll(".win").forEach((w, i) => w.classList.toggle("on", i < 2 || !!S.approved));
   };
-  btn.onclick = () => { S.approved = JSON.parse(JSON.stringify(g)); upd(); say("Guide approved."); };
+  btn.onclick = () => { S.approved = JSON.parse(JSON.stringify(g)); storePhotos(); upd(); say("Guide approved."); };
   const set = (o, k) => v => { o[k] = v; upd(); };
   const gapHint = on => on ? { hint: "If left blank: “Not provided: ask the owner”.", hintCls: "warn" } : {};
   const taskCard = t => h("div", { cls: "card" },
@@ -390,6 +430,10 @@ function review() {
     h("section", { cls: "sec" }, h("h3", {}, "The stay"), h("div", { cls: "card" }, h("div", { cls: "grid" },
       field("Cat's name", g.cat.name, set(g.cat, "name"), { id: "catname" }), field("Where they sleep", g.cat.sleeps, set(g.cat, "sleeps"), { id: "catsleep" }),
       field("Sitter's name", g.stay.sitter, set(g.stay, "sitter"), { id: "sitter" }), field("Dates", g.stay.dates, set(g.stay, "dates"), { id: "dates" })))),
+    h("section", { cls: "sec" }, h("h3", {}, "Photos"), h("div", { cls: "card" },
+      h("p", {}, "Help your sitter recognise the place. Photos are optional and stay in this browser. They aren't sent to Claude."),
+      h("p", { cls: "warn" }, "Don't show keys, codes, addresses or valuables. We can't check photos for you."),
+      h("div", { cls: "photos" }, PLACES.map(k => photoPicker(g, k, upd))), hasSample(g) && credits())),
     h("section", { cls: "sec" }, h("h3", {}, `Tasks (${g.tasks.length})`), g.tasks.map(taskCard),
       h("div", {}, h("button", { type: "button", cls: "quiet", onclick: () => add(g.tasks, { id: newId(), what: "", howMuch: "", when: "", days: "", room: "", where: "", src: [], check: false, gaps: {} }) }, "Add a task")))
   ];
@@ -402,13 +446,77 @@ function review() {
   upd();
   return out;
 }
+/* ---------- Photos ---------- */
+// Photos stay in this browser. The guide holds only their ids, so a new photo waits for approval like any other edit.
+const PKEY = "handover-photos", SAMPLE_PHOTOS = { cat: "img/milo.jpg", "Kitchen": "img/kitchen.jpg", "Living room": "img/living-room.jpg", "Bedroom": "img/bedroom.jpg", "Bathroom": "img/bathroom.jpg", "Hallway": "img/hallway.jpg", "Other places": "img/outside.jpg" };
+const CREDITS = [["Cat", "Ana Soares", "FJtCwcj-IBA"], ["Kitchen", "Sosey Interiors", "YABErdnJPGc"], ["Living room", "Aleksandra Dementeva", "pYqXT6hoRbQ"], ["Bedroom", "Taylor Friehl", "1Ge_48lDhl0"], ["Bathroom", "Clay Banks", "rI0-hNQTN4M"], ["Hallway", "Collov Home Design", "xJ14RuLV9zI"], ["Garden gate", "Annie Spratt", "FgOdO_objYE"]];
+const hasSample = g => Object.values(g.photos).some(isSample);
+const credits = () => h("details", {}, h("summary", {}, "Sample photo credits"), h("p", {}, "From Unsplash, used under its free licence."), CREDITS.map(c => h("p", {}, c[0] + ": ", h("a", { href: "https://unsplash.com/photos/" + c[2] }, c[1]))));
+let PH = {};
+try { PH = obj(JSON.parse(localStorage.getItem(PKEY))); } catch (e) {}
+[S.guide, S.approved].forEach(g => { if (g && !g.photos) g.photos = S.notes.trim() === MILO.trim() ? startPhotos() : {}; });
+const PLACES = ["cat"].concat(ROOMS);
+const placeName = k => k === "cat" ? "Your cat" : k;
+const isSample = ref => typeof ref === "string" && ref.startsWith("sample:");
+function photoURL(g, k) {
+  const ref = g && g.photos && g.photos[k];
+  if (!ref) return "";
+  if (isSample(ref)) return SAMPLE_PHOTOS[ref.slice(7)] || "";
+  return /^data:image\/jpeg;base64,/.test(PH[ref] || "") ? PH[ref] : "";
+}
+const img = (g, k, alt) => { const u = photoURL(g, k); return u ? h("img", { cls: "ph", src: u, alt: alt + (isSample(g.photos[k]) ? " (sample photo)" : "") }) : null; };
+function storePhotos() {
+  const used = new Set([S.guide, S.approved].filter(Boolean).flatMap(g => Object.values(g.photos)));
+  Object.keys(PH).forEach(id => { if (!used.has(id)) delete PH[id]; });
+  try { localStorage.setItem(PKEY, JSON.stringify(PH)); return true; } catch (e) { return false; }
+}
+function startPhotos() { // photos for a newly organised guide
+  if (S.notes.trim() === MILO.trim()) return Object.fromEntries(Object.keys(SAMPLE_PHOTOS).map(k => [k, "sample:" + k]));
+  return S.guide ? Object.fromEntries(Object.entries(S.guide.photos).filter(e => !isSample(e[1]))) : {};
+}
+// Redrawing the photo makes it small and drops hidden details such as where it was taken.
+async function shrink(file) {
+  if (file.size > 25e6) throw new Error("big");
+  const url = URL.createObjectURL(file), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    const k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.78);
+  } finally { URL.revokeObjectURL(url); }
+}
+function photoPicker(g, k, changed) {
+  const box = h("div", { cls: "pick" });
+  const draw = () => {
+    const pic = img(g, k, placeName(k)), name = placeName(k);
+    const input = h("input", { type: "file", accept: "image/*", hidden: true, id: "file-" + k.replace(/ /g, "-") });
+    input.onchange = async () => {
+      const f = input.files[0]; if (!f) return;
+      say("Adding the photo.");
+      let data;
+      try { data = await shrink(f); } catch (e) { say(e.message === "big" ? "That photo is too large. Choose one under 25 MB." : "That file could not be read as a photo. Try a JPEG or PNG.", "warn"); return; }
+      if (S.guide !== g) return;
+      const id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), before = g.photos[k];
+      PH[id] = data; g.photos[k] = id;
+      if (!storePhotos()) { if (before) g.photos[k] = before; else delete g.photos[k]; delete PH[id]; say("There's no room for another photo in this browser. Remove one first.", "warn"); return; }
+      changed(); draw(); say(`Photo added: ${name}. Your sitter sees it once you approve.`, "ok");
+      const b = document.getElementById("add-" + k); if (b) b.focus();
+    };
+    box.replaceChildren(h("strong", {}, name), h("div", { cls: "thumb" }, pic || icon(k === "cat" ? "About the cat" : k)),
+      h("button", { type: "button", id: "add-" + k, cls: "quiet", "aria-label": `${pic ? "Replace" : "Add"} photo: ${name}`, onclick: () => input.click() }, pic ? "Replace" : "Add photo"), input,
+      ...(pic ? [h("button", { type: "button", cls: "text", "aria-label": "Remove photo: " + name, onclick: () => { delete g.photos[k]; storePhotos(); changed(); draw(); say("Photo removed.", "ok"); const b = document.getElementById("add-" + k); if (b) b.focus(); } }, "Remove")] : []));
+  };
+  draw();
+  return box;
+}
 /* ---------- Sitter ---------- */
 // Line icons from Lucide (ISC licence)
 const ICON = {
   today: ["m3 17 2 2 4-4", "m3 7 2 2 4-4", "M13 6h8", "M13 12h8", "M13 18h8"],
   home: ["M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
   help: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
-  next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
+  check: ["M20 6 9 17l-5-5"], paw: ["M9 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M16 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M18 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M9 10a5 5 0 0 1 5 5v3.500a3.500 3.500 0 0 1-6.840 1.045Q6.520 17.480 4.460 16.840A3.500 3.500 0 0 1 5.500 10Z"], next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
   "About the cat": ["M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z", "M8 14v.5", "M16 14v.5", "M11.25 16.25h1.5L12 17l-.75-.75Z"],
   "Local area": ["M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0", "M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
   "Kitchen": ["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"],
@@ -436,15 +544,16 @@ const catName = () => G().cat.name.trim() || "the cat";
 const sectionName = s => s === "About the cat" ? "About " + catName() : s;
 const np = t => h("span", { cls: "np" }, t || NP);
 
-function showSitter(screen, room) { S.view = "sitter"; S.screen = screen; S.room = room || ""; save(); say("", "vh"); render(true); }
+function showSitter(screen, room) { lastDone = ""; S.view = "sitter"; S.screen = screen; S.room = room || ""; save(); say("", "vh"); render(true); }
 function leaveSitter() { S.view = "owner"; S.step = 3; save(); say(""); render(true); }
 
 function setTick(t, on, focusId) {
   ticks()[t.id] = on; save();
+  lastDone = "";
   const n = nextTask();
-  render();
+  fresh = on && !calm(); render(); fresh = false;
   say(on ? (n ? `Done. Next: ${n.what}.` : "Today's list is done.") : `${t.what}: not done.`, "vh");
-  const f = document.getElementById(focusId); if (f) f.focus();
+  const f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true });
 }
 
 // The details a task needs, with visible gaps.
@@ -459,58 +568,93 @@ function details(t, withDays) {
 }
 const value = (v, open) => open ? (v ? [v + ". ", np("Exact detail not provided: ask the owner")] : [np()]) : [v];
 
-function nextCard(t) {
-  const room = t.room;
-  return h("section", { cls: "next", "aria-labelledby": "nexth" },
-    h("p", { cls: "eyebrow" }, "Next" + (t.when.trim() ? " · " + t.when : "")),
-    h("h3", { id: "nexth", tabIndex: -1 }, t.what),
-    h("dl", {}, details(t).filter(r => r[0] !== "When" || r[2]).map(r => h("div", {}, h("dt", {}, r[0]), h("dd", {}, value(r[1], r[2]))))),
-    h("div", { cls: "row" }, h("button", { type: "button", id: "markdone", onclick: () => setTick(t, true, nextAfter(t) ? "markdone" : "dayend") }, "Mark as done"),
-      room && h("button", { type: "button", cls: "quiet", onclick: () => showSitter("room", room) }, room === "Other places" ? "See other places" : "See the " + room.toLowerCase())));
-}
-const nextAfter = t => dayPlan(G(), currentDay().wd).todo.find(x => x !== t && !ticks()[x.id]);
-
-function tickRow(t, withDays, brief) {
+function tickRow(t, withDays) {
   const id = "tick-" + t.id, on = !!ticks()[t.id];
   const box = h("input", { type: "checkbox", id, checked: on }); box.onchange = () => setTick(t, box.checked, id);
   const rows = details(t, withDays);
-  const meta = brief ? (on ? [] : [h("span", { cls: "muted", style: "display:block" }, [t.when, t.howMuch, t.room || t.where].map(x => x.trim()).filter(Boolean).join(" \u00b7 ")),
-      rows.filter(r => r[2]).map(r => h("span", { cls: "np", style: "display:block" }, `${r[0]}: ${NP}`))]).flat()
-    : rows.map(r => h("span", { cls: "muted", style: "display:block" }, r[0] + ": ", value(r[1], r[2])));
-  return h("li", {}, h("label", { cls: "tick", htmlFor: id }, box, h("span", {}, h("strong", {}, t.what), meta, !brief && t.room && h("span", { cls: "muted", style: "display:block" }, "Room: " + t.room)), h("span", { cls: "done" }, on ? "Done" : "")));
+  const meta = rows.map(r => h("span", { cls: "muted", style: "display:block" }, r[0] + ": ", value(r[1], r[2])));
+  return h("li", {}, h("label", { cls: "tick", htmlFor: id }, h("span", { cls: "dot" }, icon(t.room || "today")), h("span", {}, h("strong", {}, t.what), meta, t.room && h("span", { cls: "muted", style: "display:block" }, "Room: " + t.room), on && h("span", { cls: "done" }, "Done")), box));
 }
 
-function house(next, finished) {
-  const sleepRoom = finished ? roomIn(G().cat.sleeps) : "";
-  const lit = finished ? sleepRoom : next && next.room;
-  const line = finished ? (G().cat.sleeps.trim() ? `${catName()} sleeps here: ${G().cat.sleeps}` : "All settled for the night.")
-    : !next ? "There is nothing on today's list." : next.room ? `Next task: ${next.room}` : "The next task has no room given, so no room is lit.";
-  const roof = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  roof.setAttribute("viewBox", "0 0 100 20"); roof.setAttribute("preserveAspectRatio", "none"); roof.setAttribute("class", "roof"); roof.setAttribute("aria-hidden", "true");
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", "M0 20 50 0l50 20z"); roof.append(p);
-  return h("section", { cls: "house" + (finished ? " evening" : ""), "aria-labelledby": "househ" },
-    h("h3", { id: "househ" }, finished ? "Evening at home" : "Around the home"),
-    h("p", {}, line), h("div", {}, roof),
-    h("div", { cls: "rooms" }, ROOMS.map((r, i) => h("button", { type: "button", cls: "room" + (i < 2 ? " wide" : i === 5 ? " full" : "") + (lit === r ? " lit" : ""), onclick: () => showSitter("room", r) },
-      icon(finished && lit === r ? "About the cat" : r), h("span", {}, r), lit === r && h("small", {}, finished ? "Sleeps here" : "Next")))));
-}
+let fresh = false, timer = 0, lastDone = "";
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// The moment a task is finished: a tick, then the next task arrives. Nothing else is blocked meanwhile.
+function complete(t) {
+  if (timer) return;
+  ticks()[t.id] = true; lastDone = t.id; save();
+  const n = nextTask(), btn = document.getElementById("markdone");
+  say(n ? `Done. Next: ${n.what}.` : "Today's list is done.", "vh");
+  const move = () => {
+    timer = 0;
+    if (S.view !== "sitter" || S.screen !== "today") return;
+    const id = document.activeElement && document.activeElement.id;
+    fresh = !calm(); render(); fresh = false;
+    const f = document.getElementById(id) || document.getElementById("markdone") || document.getElementById("dayend");
+    if (f) f.focus({ preventScroll: true });
+  };
+  if (calm()) return move();
+  btn.replaceChildren(icon("check"), "Done"); btn.setAttribute("aria-disabled", "true");
+  btn.closest(".now").classList.add("ticked");
+  timer = setTimeout(move, 600);
+}
+function undoLast() {
+  ticks()[lastDone] = false; lastDone = ""; save(); render(); say("Put back on the list.", "vh");
+  const b = document.getElementById("markdone"); if (b) b.focus({ preventScroll: true });
+}
+function taskBlock(t) {
+  return h("div", { cls: "task" },
+    h("div", {}, h("p", {}, ["Next", t.when.trim(), t.room].filter(Boolean).join(" \u00b7 ")), h("h3", {}, t.what)),
+    h("dl", {}, details(t).filter(r => r[0] !== "When" || r[2]).map(r => h("div", {}, h("dt", {}, r[0]), h("dd", {}, value(r[1], r[2]))))),
+    h("button", { type: "button", id: "markdone", onclick: () => complete(t) }, "Mark as done"));
+}
+function roomTiles(lit, label) {
+  return h("div", { cls: "rooms" }, ROOMS.map((r, i) => h("button", { type: "button", id: "room-" + i, cls: "room" + (lit === r ? " lit" : ""), onclick: () => showSitter("room", r) },
+    h("div", { cls: "pic" }, img(G(), r, "") ? h("img", { cls: "ph", src: photoURL(G(), r), alt: "" }) : icon(r)),
+    h("div", { cls: "txt" }, h("strong", {}, r), h("span", { cls: "muted" }, things(inSection(r).length)), lit === r && h("span", { cls: "tag", style: "display:block" }, label)))));
+}
+function slotRow(t, next) {
+  const id = "tick-" + t.id, on = !!ticks()[t.id];
+  const box = h("input", { type: "checkbox", id, checked: on }); box.onchange = () => setTick(t, box.checked, id);
+  const gaps = details(t).filter(r => r[2]);
+  return h("li", {}, h("label", { cls: "slot", htmlFor: id }, h("span", { cls: "dot" }, icon(t.room || "today")),
+    h("span", {}, h("strong", {}, t.what), h("span", { cls: "muted", style: "display:block" }, [t.when || "Any time"].concat(on ? [] : [t.howMuch, t.room || t.where]).map(x => x.trim()).filter(Boolean).join(" · ")),
+      on ? h("span", { cls: "done" }, "Done") : [gaps.map(r => h("span", { cls: "np", style: "display:block" }, `${r[0]}: ${NP}`)), next === t && h("span", { cls: "tag" }, "Next")].flat()), box));
+}
+function dayPicker(list, day) {
+  return h("div", { cls: "days", role: "group", "aria-label": "Choose a day" }, list.map(d => {
+    const m = d.label.match(/^(\w{3})\w*(?: (\d+))?/);
+    return h("button", { type: "button", id: "day-" + d.key, "aria-label": d.label, "aria-pressed": String(d.key === day.key), onclick: () => {
+      S.day = d.key; lastDone = ""; save(); render(); say("Showing " + d.label, "vh");
+      const b = document.getElementById("day-" + d.key); if (b) b.focus({ preventScroll: true });
+    } }, h("span", {}, m ? m[1] : d.label), m && m[2] && h("span", {}, m[2]));
+  }));
+}
 function today() {
-  const g = G(), day = currentDay(), plan = dayPlan(g, day.wd), done = plan.todo.filter(t => ticks()[t.id]).length, next = nextTask(), finished = plan.todo.length > 0 && !next;
-  const sel = h("select", { id: "day" }, days().map(d => h("option", { value: d.key, selected: d.key === day.key }, d.label)));
-  sel.onchange = () => { S.day = sel.value; save(); render(); say("Showing " + currentDay().label, "vh"); const s = document.getElementById("day"); if (s) s.focus(); };
-  const waiting = plan.check.filter(t => !ticks()[t.id]).length;
+  const g = G(), list = days(), day = currentDay(), plan = dayPlan(g, day.wd), next = nextTask();
+  const total = plan.todo.length, done = plan.todo.filter(t => ticks()[t.id]).length, finished = total > 0 && !next, waiting = plan.check.filter(t => !ticks()[t.id]).length;
+  const who = g.stay.sitter.trim(), sleeps = g.cat.sleeps.trim(), bedRoom = finished ? roomIn(sleeps) : "";
+  const spot = finished ? (bedRoom && photoURL(g, bedRoom) ? bedRoom : "cat") : next && next.room;
+  const pic = spot && photoURL(g, spot) ? h("div", { cls: "nowpic" }, img(g, spot, spot === "cat" ? catName() : spot), isSample(g.photos[spot]) && h("span", { cls: "cap" }, "Sample photo")) : null;
   return [
-    h("div", {}, h("p", { cls: "eyebrow" }, `You're looking after ${catName()}`), heading(g.stay.sitter.trim() ? `Hi ${g.stay.sitter.trim()}` : "Welcome")),
-    next ? nextCard(next) : h("section", { cls: "next" }, h("h3", { id: "dayend", tabIndex: -1 }, finished ? "That's everything on today's list" : "Nothing on today's list"),
-      waiting > 0 && h("p", {}, `${waiting} ${waiting === 1 ? "task needs" : "tasks need"} checking with the owner.`)),
-    finished && house(next, true),
-    h("section", { cls: "sec" }, h("div", {}, h("label", { htmlFor: "day" }, "Day"), sel),
-      h("div", {}, h("h3", {}, "To do"), h("p", { cls: "muted" }, `${done} of ${plan.todo.length} done`)),
-      h("ul", { cls: "list" }, plan.todo.map(t => tickRow(t, false, true)))),
+    h("div", { cls: "hello" }, h("div", { cls: "who", "aria-hidden": "true" }, who ? who[0].toUpperCase() : icon("paw")),
+      h("div", {}, heading(who ? `Hello, ${who}` : "Hello"), h("p", { cls: "muted" }, day.label)),
+      h("button", { type: "button", cls: "roundbtn", "aria-label": "Emergency help", onclick: () => showSitter("help") }, icon("help"))),
+    h("section", { cls: "card" }, h("div", { cls: "pet" }, h("div", { cls: "face" }, img(g, "cat", catName()) || icon("About the cat")),
+      h("div", {}, h("h3", {}, catName(), icon("paw")), g.stay.dates.trim() && h("p", { cls: "muted" }, g.stay.dates))), dayPicker(list, day)),
+    h("section", { cls: "now" + (pic ? " pic" : "") + (finished ? " evening" : "") + (fresh ? " fresh" : "") },
+      h("div", { cls: "nowtext" },
+        total > 0 && h("div", { cls: "tally" }, h("p", {}, "Tasks completed"), h("p", { cls: "count" }, h("b", {}, String(done)), h("span", {}, "/ " + total))),
+        total > 0 && h("div", { cls: "meter", "aria-hidden": "true" }, h("i", { style: `width:${Math.round(done / total * 100)}%` })),
+        next ? taskBlock(next) : h("div", { cls: "task" }, h("h3", { id: "dayend", tabIndex: -1 }, finished ? "That's everything on today's list" : "Nothing on today's list"),
+          finished && sleeps && h("p", {}, `${catName()}'s sleeping place: ${sleeps}`),
+          waiting > 0 && h("p", {}, `${waiting} ${waiting === 1 ? "task needs" : "tasks need"} checking with the owner.`)),
+        lastDone && ticks()[lastDone] && h("button", { type: "button", id: "undolast", cls: "text", style: "justify-self:start", onclick: undoLast }, "Undo: " + (plan.todo.find(t => t.id === lastDone) || { what: "last task" }).what)),
+      pic),
+    total > 0 && h("section", { cls: "sec" }, h("h3", {}, "Today's routine"), h("ul", { cls: "line" }, plan.todo.map(t => slotRow(t, next)))),
     plan.check.length > 0 && h("section", { cls: "sec" }, h("h3", {}, "Check with the owner first"), h("p", {}, "The guide doesn't say clearly which days these are for."),
       h("ul", { cls: "list" }, plan.check.map(t => tickRow(t, true)))),
-    !finished && house(next, false)
+    h("section", { cls: "sec" }, h("h3", {}, "Around the home"), next && !next.room && h("p", { cls: "muted" }, "The next task has no room given."), hasSample(g) && h("p", { cls: "muted" }, "Sample photos. They may not match the notes."), roomTiles(finished ? bedRoom : next && next.room, finished ? "Sleeping place" : "Next task"))
   ].filter(Boolean);
 }
 
@@ -525,19 +669,21 @@ function factItems(list) {
 }
 const usable = f => f.text.trim() || f.detail.trim() || f.gap;
 const inSection = s => G().facts.filter(f => f.section === s && usable(f));
-const openBtn = (name, sub, go) => h("li", {}, h("button", { type: "button", cls: "link", onclick: go }, icon(name), h("span", {}, h("strong", {}, sectionName(name)), h("span", { cls: "muted" }, sub)), icon("next")));
+const openBtn = (name, sub, go) => h("li", {}, h("button", { type: "button", cls: "link", onclick: go }, h("span", { cls: "dot" }, icon(name)), h("span", {}, h("strong", {}, sectionName(name)), h("span", { cls: "muted" }, sub)), icon("next")));
 const things = n => n ? `${n} ${n === 1 ? "thing" : "things"} to know` : "Nothing added";
 
 function homeScreen() {
   return [heading("Good to know"), h("p", {}, "How things work and where to find them. Your tasks are under Today."),
     h("ul", { cls: "list" }, openBtn("About the cat", things(inSection("About the cat").length), () => showSitter("section", "About the cat")),
       inSection("Local area").length > 0 && openBtn("Local area", things(inSection("Local area").length), () => showSitter("section", "Local area"))),
-    h("section", { cls: "sec" }, h("h3", {}, "Rooms"), h("ul", { cls: "list" }, ROOMS.map(r => openBtn(r, things(inSection(r).length), () => showSitter("room", r)))))];
+    h("section", { cls: "sec" }, h("h3", {}, "Rooms"), hasSample(G()) && h("p", { cls: "muted" }, "Sample photos. They may not match the notes."), roomTiles("", "")), hasSample(G()) && credits()];
 }
 function placeScreen() {
   const r = S.room, isRoom = S.screen === "room", facts = inSection(r), day = currentDay(), plan = dayPlan(G(), day.wd);
   const jobs = isRoom ? plan.todo.filter(t => t.room === r) : [], chk = isRoom ? plan.check.filter(t => t.room === r) : [];
   return [h("div", {}, h("button", { type: "button", cls: "text", onclick: () => showSitter(isRoom ? "today" : "home") }, isRoom ? "Back to Today" : "Back to Good to know")),
+    img(G(), isRoom ? r : r === "About the cat" ? "cat" : "", sectionName(r)) ? h("div", { cls: "hero" }, img(G(), isRoom ? r : "cat", sectionName(r))) : isRoom && h("div", { cls: "hero" }, icon(r)),
+    isSample(G().photos[isRoom ? r : r === "About the cat" ? "cat" : ""]) && h("p", { cls: "muted" }, "Sample photo. It may not match the notes."),
     heading(sectionName(r)),
     h("section", { cls: "sec" }, h("h3", {}, "Good to know"), facts.length ? factItems(facts) : h("p", {}, "The owner hasn't added anything here.")),
     jobs.length > 0 && h("section", { cls: "sec" }, h("h3", {}, "To do here, " + day.label), h("ul", { cls: "list" }, jobs.map(t => tickRow(t)))),
@@ -551,9 +697,9 @@ function sitter() {
   const body = { today, home: homeScreen, help: helpScreen, room: placeScreen, section: placeScreen }[S.screen] || today;
   const tab = { room: "home", section: "home" }[S.screen] || S.screen || "today";
   return [
-    h("div", { cls: "preview" }, h("span", {}, "Preview of your sitter's guide"), h("button", { type: "button", cls: "text", onclick: leaveSitter }, "Back to editing")),
-    premadeBanner(), h("div", { cls: "sit sec" }, body().filter(Boolean)),
-    h("nav", { cls: "nav", "aria-label": "Guide" }, [["today", "Today"], ["home", "Good to know"], ["help", "Emergency"]].map(([k, l]) => h("button", { type: "button", "aria-current": tab === k ? "page" : null, onclick: () => showSitter(k) }, icon(k), l)))
+    h("div", { cls: "preview" }, h("span", {}, "Sitter preview"), h("button", { type: "button", cls: "text", onclick: leaveSitter }, "Back to editing")),
+    S.premade && h("p", { cls: "sitnote" }, "Pre-made sample, not live AI"), h("div", { cls: "sit sec" }, body().filter(Boolean)),
+    h("nav", { cls: "nav", "aria-label": "Guide" }, [["today", "Today"], ["home", "Good to know"], ["help", "Emergency"]].map(([k, l]) => h("button", { type: "button", "aria-current": tab === k ? "page" : null, onclick: () => showSitter(k) }, h("span", { cls: "bub" }, icon(k)), l)))
   ];
 }
 if (S.step > 1 && !S.guide) S.step = 1;
