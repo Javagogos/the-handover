@@ -15,8 +15,8 @@
 | Reuse ("New stay") | **Not built** |
 | Sharing a guide with a sitter's own device | **Not built** |
 | Live AI | Worked in three runs, but **not tried since the latest restyle** |
-| App | On Claude, private unless the product owner shares it |
-| Product page | Public at https://javagogos.github.io/the-handover/. Its button works only for people who have access to the app |
+| App | On Claude, **public: anyone with the link**, set by the product owner. Shows a demo notice |
+| Product page | Public at https://javagogos.github.io/the-handover/. Its button opens the app. What signed-out visitors see has not been checked |
 | Three-person sitter check | **Not done** |
 
 ## 1. The idea
@@ -85,7 +85,7 @@ One cat, one home.
 
 ## 7. How it runs
 
-- A private, Claude-hosted page with live AI and no exposed key.
+- A Claude-hosted page, public to anyone with the link, with live AI and no exposed key.
 - The person using the AI needs a Claude account and uses their own allowance. Testers use the product owner's device.
 - If live AI fails or is unavailable, the app offers a button to a pre-made sample, which is clearly labelled as one.
 - Drafts, ticks and photos are kept in the browser used. They survive a reload there, but do not appear on another device, can be lost if browser data is cleared, and are not shared by sharing the app.
@@ -177,6 +177,6 @@ Steps 1 to 7 total about 3 hours 5 minutes, and New stay brings it to about 3 ho
 - Does live AI work on the hosted page? **Yes, confirmed by the first run.**
 - Where are drafts and ticks saved? **In the browser used. See section 7.**
 - Should the app always ask for a backup contact, so it does not depend on the AI? **Open.**
-- Should the app itself say it is a demo, for made-up details only? **Open. Wanted before it is made public, as only the product page says so now.**
-- Should the app be made public? **Asked for by the product owner. Not confirmed as done.**
+- Should the app itself say it is a demo, for made-up details only? **Yes. A notice now sits above the notes box.**
+- Should the app be made public? **Yes. Done by the product owner.**
 - Should sitters be able to suggest changes for the next guide? **Open, for later.**

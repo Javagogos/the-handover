@@ -365,6 +365,7 @@ function capture() {
   return [
     heading("Tell us about your cat and home"),
     h("p", {}, "Write it the way you'd say it. Or use the microphone on your phone's keyboard. Don't worry about order."),
+    h("p", { cls: "banner" }, "Hack day demo. Use made-up details only, and don't rely on it to care for a real pet."),
     h("div", {}, h("label", { htmlFor: "notes" }, "Your notes"), notes,
       h("p", { id: "nh", cls: "muted" }, "Leave out passwords, door and alarm codes, and where keys are kept. Your notes are sent to Claude to be organised.")),
     S.guide && h("p", { cls: "warn" }, "You already have a draft. Organising again replaces it."),
