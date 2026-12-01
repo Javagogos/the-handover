@@ -73,7 +73,7 @@ One cat, one home.
 - A private, Claude-hosted page with live AI and no exposed key. Tested once and working.
 - The person using the AI needs a Claude account and uses their own allowance. Testers use the product owner's device.
 - If live AI fails, a pre-made sample is shown and clearly labelled as one.
-- The code lives in the public repository. GitHub Pages stays off.
+- The code lives in the public repository. GitHub Pages hosts only the product page, in `docs`. The app stays on Claude.
 - The page is published only after the product owner says yes.
 
 ## 8. Privacy and safety
@@ -107,7 +107,7 @@ Target WCAG 2.2 AA. This release will be checked, but not formally certified.
 - No facts are invented
 - If it fails, the demo focuses on vague gaps and treats forgotten ones as a bonus
 
-**Full journey with live AI (Milo):** the product owner tried it from notes to the end of day scene and reported it all good. The AI's questions were not saved or scored, and Juno has not been tried, so this version has not yet been checked against the AI target.
+**Full journey with live AI (Milo):** the product owner tried it from notes to the end of day scene and reported it all good. The questions were then scored from screenshots against Milo's original target. They found 4 of 5 planted gaps: breakfast amount, litter location, tablet days and refusing food. They missed the backup contact, and asked about going outside instead, under an odd category ("Getting in"). None was bundled or leading. The facts in this run were not checked for invention, and Juno has not been tried in this version. Milo was already familiar, so this is not a fresh test.
 
 **Sitter check:** three people each use the guide for five tasks. One task has an answer that is deliberately missing.
 - Each person completes at least four without asking the owner
