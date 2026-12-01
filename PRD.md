@@ -59,6 +59,7 @@ One cat, one home.
 | Loading | While AI works, an optional 8-bit mini game lets the owner steer Milo after a mouse, by tapping or with the arrow keys. It shows real seconds, never a made-up percentage, and can be stopped. When the guide is ready it moves on by itself, unless the owner is still playing and chooses to continue. With reduced motion, nothing moves until the owner starts it |
 | AI organising | Every fact comes from the notes or the owner's answers. Anything unclear becomes a question, not a guess |
 | Gap questions | At most five, most important first, aiming for three vague and two forgotten. The AI can adjust the mix to suit the notes. Each has a category label and can be answered or skipped |
+| Walk-round review | The guide is checked in short stops: anything unclear or unmatched, then medicine on its own with the owner's exact words, then the home. Each item reads as a line, and tapping a phrase changes only that. "Looks right" lights that stop, and a later change puts it out. The owner can finish early and nothing blocks approval, but unchecked medicine is called out. "See everything" opens the full form |
 | Review | One button stays in reach: it approves and opens the sitter view, or just opens it when nothing has changed. Text can be edited, and AI output is not shown to the sitter until approved |
 | Photos | The sample guide uses seven Unsplash photos, labelled as samples and credited. The owner can add, replace or remove a photo of the cat and each room in review. Photos are shrunk, stay in that browser, are not sent to Claude and reach the sitter view only after approval. A reminder says not to show keys, codes, addresses or valuables |
 | New stay (not built) | Dates, sitter name, trip contacts and ticks are cleared. Cat and home facts remain |
@@ -157,6 +158,7 @@ Three people can reveal problems but cannot prove the idea works.
 8. Sitters would open a shared guide instead of texting.
 9. Owners find questions about forgotten topics useful. The product owner's example supports vague gaps, not these.
 10. The room tiles, photos and evening ending make the guide feel special without slowing people down.
+11. The walk-round is less daunting than one long form, and people read each stop before pressing "Looks right".
 
 ## 12. Build order (as first planned)
 

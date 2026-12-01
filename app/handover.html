@@ -272,6 +272,50 @@ dialog.quick::backdrop{background:rgb(58 31 77/.55)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
 @keyframes deal{from{transform:translateY(13px) scale(.94)}to{transform:none}}
+/* Walk-round review */
+.lamps{display:flex;gap:4px;overflow-x:auto;padding:5px;margin:-5px;scrollbar-width:none}
+.lamps::-webkit-scrollbar{display:none}
+.lamp{flex:1 0 44px;max-width:56px;height:46px;min-height:0;padding:0;border:2px solid #f0d9c8;border-radius:15px;background:#fbe6d6;color:var(--muted);display:grid;place-items:center;transition:background-color .4s,box-shadow .4s}
+.lamp.lit{background:#ffc94d;border-color:#ffc94d;color:#2d1b33;box-shadow:0 0 16px #ffc94d88}
+.lamp.here{border-color:var(--night);background:#fff;color:var(--night);border-width:3px}
+.lamp.here.lit{background:#ffc94d}
+.post{background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 14px 34px rgb(120 60 30/.13);animation:arrive .35s cubic-bezier(.2,1,.3,1)}
+.post .curve{height:158px}
+
+.noshot{height:76px;background:#ffe9d6;display:grid;place-items:center;color:#7a2a1f}.noshot .ic{width:44px;height:44px}
+.medp .noshot{background:#ffd9d2}
+.pbody{padding:.6rem 1.35rem 1.4rem;display:grid;gap:.6rem;background:#fff;position:relative}
+.pbody h2{color:var(--title);font-size:2rem}
+.pbody .lead{margin:0}
+.ritems{list-style:none;padding:0;display:grid}
+.ritem{display:grid;gap:.15rem;justify-items:start;padding:.65rem 0;border-top:1.5px solid #f6e8dc;min-width:0}
+.ritem>*{min-width:0;max-width:100%}
+.rhead{display:flex;gap:.5rem;align-items:center;justify-content:space-between;width:100%}.rhead>.fixer{flex:1}
+.ritem .dot{flex:none}
+.phrs{width:100%;line-height:44px;margin:0}
+.phrs.stay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.2rem 1rem;line-height:1.4}.phrs.stay>div{display:grid;justify-items:start;align-content:start;min-width:0}
+.sep{color:var(--muted);padding-inline:.4rem}
+.phr{display:inline-block;min-height:44px;min-width:44px;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--fg);font-weight:600;line-height:1.35;padding:.55rem 0;overflow-wrap:anywhere;max-width:100%;vertical-align:middle;text-decoration:underline dotted #c9855f 2px;text-underline-offset:6px}
+.phr.bigp{font:700 1.2rem/1.25 var(--head);text-decoration:none;flex:1}
+.rdot{flex:none;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center}
+.factline{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start;width:100%}.factline>.phr,.factline>.fixer{flex:1;min-width:0}.factline .phr{font-weight:400}
+.phr.gapp,.factline .phr.gapp{background:#ffedd9;color:var(--warn);padding-inline:.7rem;text-decoration:none;font-weight:700}
+@media (hover:hover){.phr:hover{background:#fff1e4}}
+.fixer{display:grid;gap:.5rem;width:100%;background:#fff6ee;border-radius:20px;padding:1rem}
+.fixer label{margin:0}
+.fulledit{display:grid;gap:.8rem;width:100%;background:#fff6ee;border-radius:20px;padding:1rem}
+.ritem blockquote{margin:0;padding:.6rem .9rem;background:#f4f0fa;border-radius:14px;overflow-wrap:anywhere}
+.sendbar .sline p.count1{flex:0 0 auto}
+.chg summary{color:var(--ink);font-weight:700}.chg .pick{max-width:14rem;margin-top:.6rem}
+.homest{background:var(--night);color:#fff;border-radius:32px;padding:1.75rem 1.35rem 2rem;display:grid;gap:.9rem;justify-items:center;text-align:center}
+.homest .cat{width:170px;height:152px}.homest .cat svg{width:100%;height:100%;overflow:visible}
+.homest .happy .eyes{display:none}.homest .happy .smile{display:block}
+.happycat{animation:pleased 1.6s ease-in-out infinite alternate}
+.mwarn{color:#ffd0a8;font-weight:700}
+.homest :focus-visible{outline-color:#ffc94d}
+.chipb{display:inline-flex;align-items:center;gap:.45rem;background:#fff;color:var(--fg);border:0;padding:.4rem 1rem}
+@keyframes arrive{from{transform:translateY(16px)}to{transform:none}}
+@keyframes pleased{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div class="page">
@@ -402,6 +446,25 @@ function dayPlan(g, wd) {
   const sorted = g.tasks.filter(t => t.what.trim()).map((t, i) => ({ t, i, o: orderOf(t, g.tasks) })).sort((a, b) => a.o - b.o || a.i - b.i).map(x => x.t);
   return { todo: sorted.filter(t => dueOn(t, wd) === "yes"), check: sorted.filter(t => dueOn(t, wd) === "check") };
 }
+// The owner's walk-round: anything risky first, then the home in a few short stops.
+const MEDRE = /\b(tablets?|pills?|medic\w*|dos(e|es|age)|drops|ointment|eye cream|injections?|insulin|syrup|inhaler|vitamins?|supplements?|worming|flea|spot-on|\d+ ?mg)\b/i;
+const isMed = x => MEDRE.test([x.what, x.howMuch, x.text, x.detail, x.label].filter(Boolean).join(" "));
+const unclearDays = t => isOpen(t, "days") || dueOn(t, 1) === "check";
+function stopsFor(g) {
+  const used = new Set(), take = list => list.filter(x => !used.has(x.id) && used.add(x.id)), out = [];
+  const facts = g.facts.filter(f => f.text.trim() || f.detail.trim() || f.gap || f.isNew), tasks = g.tasks.filter(t => t.what.trim());
+  const med = take(tasks.filter(isMed).concat(facts.filter(isMed))), look = take(tasks.filter(t => t.check || unclearDays(t)).concat(facts.filter(f => f.check)));
+  if (look.length) out.push({ id: "look", items: look });
+  if (med.length) out.push({ id: "med", items: med });
+  out.push({ id: "stay", items: take(facts.filter(f => f.section === "About the cat")) });
+  const rest = [];
+  ROOMS.forEach(r => { const it = take(tasks.filter(t => t.room === r).concat(facts.filter(f => f.section === r))); if (it.length > 1) out.push({ id: r, room: r, items: it }); else rest.push(...it); });
+  rest.push(...take(tasks));
+  if (rest.length) out.push({ id: "rest", items: rest });
+  ["Local area", "Emergency help"].forEach(s => { const it = take(facts.filter(f => f.section === s)); if (it.length) out.push({ id: s, items: it }); });
+  return out;
+}
+const stopSig = (g, s) => JSON.stringify([s.items, s.id === "stay" ? [g.cat, g.stay] : 0]);
 /* ---------- End of data rules ---------- */
 
 const MILO = `Hi Robin! Thanks so much for staying with Milo from Monday 14 to Friday 18 December. He's six, grey, very chatty and completely food driven.
@@ -451,7 +514,7 @@ const COPY = {
 
 /* ---------- Page ---------- */
 const KEY = "handover-v1";
-let S = { step: 1, notes: "", guide: null, approved: null, premade: false, view: "owner", screen: "today", room: "", day: "", ticks: {}, later: {}, mode: "", talk: null, heard: false, voice: true };
+let S = { step: 1, notes: "", guide: null, approved: null, premade: false, view: "owner", screen: "today", room: "", day: "", ticks: {}, later: {}, mode: "", talk: null, heard: false, voice: true, checked: {}, reviewAt: 0, reviewMode: "walk" };
 try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.step) S = Object.assign(S, saved); } catch (e) {}
 // Drafts saved by the first version kept gaps as a list
 [S.guide, S.approved].forEach(g => g && g.tasks.forEach(t => { if (Array.isArray(t.gaps)) t.gaps = Object.fromEntries(t.gaps.map(k => [k, ""])); }));
@@ -795,7 +858,7 @@ function capture() {
       const g = normalise(raw, S.notes);
       if (!g.tasks.length && !g.facts.length) throw { code: "invalid_json" };
       ok = true; await L.finish(g);
-      g.photos = startPhotos(); S.guide = g; S.approved = null; S.premade = false; storePhotos(); S.ticks = {}; S.later = {}; S.heard = false; S.day = ""; go(g.questions.length ? 2 : 3);
+      g.photos = startPhotos(); S.guide = g; S.approved = null; S.premade = false; storePhotos(); S.ticks = {}; S.later = {}; S.checked = {}; S.reviewAt = 0; S.heard = false; S.day = ""; go(g.questions.length ? 2 : 3);
     } catch (e) {
       const code = e && e.code;
       say(code === "absent" ? "Live AI is not available here. Open this page on claude.ai while signed in." : COPY[code] || "That did not work. Your notes are still here. Try once more.", "warn");
@@ -819,7 +882,7 @@ function capture() {
   setTimeout(() => sync(true), 0); document.fonts && document.fonts.ready.then(() => { if (notes.isConnected) grow(); });
   return [form];
 }
-function usePremade() { S.notes = MILO; const pg = normalise(PREMADE, MILO); pg.photos = startPhotos(); S.guide = pg; S.approved = null; S.premade = true; S.ticks = {}; S.later = {}; S.heard = false; S.day = ""; go(2); }
+function usePremade() { S.notes = MILO; const pg = normalise(PREMADE, MILO); pg.photos = startPhotos(); S.guide = pg; S.approved = null; S.premade = true; S.ticks = {}; S.later = {}; S.checked = {}; S.reviewAt = 0; S.heard = false; S.day = ""; go(2); }
 
 function gaps() {
   const g = S.guide, count = h("p", { cls: "muted" });
@@ -833,7 +896,7 @@ function gaps() {
       field(q.question, q.answer, v => { q.answer = v; upd(); }, { id: "ans-" + q.id, area: true })))),
     count,
     h("div", { cls: "row" },
-      h("button", { type: "button", onclick: () => { S.guide = applyAnswers(g); go(3); } }, "Continue to review"),
+      h("button", { type: "button", onclick: () => { S.guide = applyAnswers(g); S.checked = {}; S.reviewAt = 0; go(3); } }, "Continue to review"),
       h("button", { type: "button", cls: "quiet", onclick: () => go(1) }, "Back to notes"))
   ];
 }
@@ -846,7 +909,100 @@ function removeBtn(list, x, name) {
     say("Removed."); document.getElementById("status").append(" ", h("button", { type: "button", cls: "text", onclick: () => { if (removed) { removed.list.splice(removed.i, 0, removed.x); removed = null; save(); render(); say("Put back."); } } }, "Undo"));
   } }, "Remove");
 }
-function review() {
+/* ---------- Walk-round review ---------- */
+let editing = "", opened = "";
+const stopName = s => ({ look: "Worth a look", med: "Medicine", stay: S.guide.cat.name.trim() ? `${S.guide.cat.name.trim()} and the stay` : "The cat and the stay", rest: "Round the rest", "Local area": "Out and about", "Emergency help": "If something goes wrong" }[s.id] || s.id);
+const stopIcon = s => ({ look: "eye", med: "pill", stay: "About the cat", rest: "home", "Emergency help": "help" }[s.id] || s.id);
+const seen = s => S.checked[s.id] === stopSig(S.guide, s);
+const sameAsApproved = () => !!S.approved && JSON.stringify(S.approved) === JSON.stringify(S.guide);
+function approveNow() {
+  const same = sameAsApproved();
+  if (!same) { S.approved = JSON.parse(JSON.stringify(S.guide)); storePhotos(); }
+  showSitter("today"); if (!same) say("Guide approved.", "vh");
+}
+function toStop(i, quietly) { S.reviewAt = i; editing = opened = ""; save(); say(""); render(!quietly); }
+function refocus(id) { const e = document.getElementById(id); if (e) e.focus({ preventScroll: true }); }
+
+// One phrase of the guide. Tap it to change only that.
+function phrase(x, key, label, opts) {
+  opts = opts || {};
+  const id = `ph-${x.id || opts.id}-${key}`, v = String(x[key] || "").trim(), open = x.gaps ? isOpen(x, key) : opts.gap && !v;
+  if (editing === id) {
+    const box = h(opts.area ? "textarea" : "input", { id: id + "-in", value: x[key] || "", rows: opts.area ? 3 : null });
+    const done = keep => { if (keep) x[key] = box.value.trim(); editing = ""; if (x.isNew) { delete x.isNew; if (!x.text) S.guide.facts.splice(S.guide.facts.indexOf(x), 1); } save(); render(); refocus(id); if (keep) say(`${label} updated.`, "vh"); };
+    box.onkeydown = e => { if (e.key === "Enter" && !opts.area) { e.preventDefault(); done(true); } if (e.key === "Escape") { e.preventDefault(); done(false); } };
+    return h("span", { cls: "fixer" }, h("label", { htmlFor: id + "-in" }, label), box, h("span", { cls: "row" }, h("button", { type: "button", onclick: () => done(true) }, "Save"), h("button", { type: "button", cls: "quiet", onclick: () => done(false) }, "Cancel")));
+  }
+  if (!v && !open && !opts.always) return null;
+  const text = v ? v + (open ? " (your sitter will ask you)" : "") : open ? `${label}: your sitter will ask you` : `Add ${label.toLowerCase()}`;
+  return h("button", { type: "button", id, cls: "phr" + (open || !v ? " gapp" : "") + (opts.big ? " bigp" : ""), "aria-label": `${label}: ${text}. Change`, onclick: () => { editing = id; render(); refocus(id + "-in"); } }, text);
+}
+function fullTask(t) {
+  const set = k => v => { t[k] = v; save(); };
+  return h("div", { cls: "fulledit" }, field("Task", t.what, set("what"), { id: t.id + "what" }),
+    h("div", { cls: "grid" }, Object.entries(FIELDS).map(([k, l]) => field(l, t[k], set(k), { id: t.id + k }))), field("Room", t.room, set("room"), { id: t.id + "room", options: [""].concat(ROOMS) }));
+}
+function reviewItem(x, showWords) {
+  const task = x.what !== undefined, g = S.guide, kids = [], moreId = "more-" + x.id, list = task ? g.tasks : g.facts;
+  const more = h("button", { type: "button", id: moreId, cls: "rdot", "aria-expanded": String(opened === x.id), "aria-label": `${opened === x.id ? "Close options" : "More options"}: ${task ? x.what : x.label || x.text}`, onclick: () => { opened = opened === x.id ? "" : x.id; editing = ""; render(); refocus(moreId); } }, icon(opened === x.id ? "close" : "dots"));
+  if (task) {
+    kids.push(h("div", { cls: "rhead" }, phrase(x, "what", "Task", { big: true }), more));
+    const bits = [["when", "When"], ["days", "Which days"], ["howMuch", "How much"], ["where", "Where"]].map(([k, l]) => phrase(x, k, l)).filter(Boolean);
+    if (!x.days.trim() && !isOpen(x, "days")) bits.push(h("span", { cls: "muted" }, "every day"));
+    const flow = []; bits.forEach((b, i) => { if (i && b.className !== "fixer" && bits[i - 1].className !== "fixer") flow.push(h("span", { cls: "sep", "aria-hidden": "true" }, "\u00b7")); flow.push(b); });
+    kids.push(h("div", { cls: "phrs" }, flow));
+    if (unclearDays(x)) kids.push(h("p", { cls: "warn" }, "Your sitter will be told to check the days with you. Naming them, like \u201cMonday and Wednesday\u201d, fixes it."));
+  } else {
+    if (x.label) kids.push(h("strong", {}, x.label));
+    kids.push(h("div", { cls: "factline" }, phrase(x, "text", x.label || "Detail", { area: true, gap: x.gap && x.label, always: !x.detail }), more));
+    const d = phrase(x, "detail", "More detail", { gap: x.gap && !x.label }); if (d) kids.push(d);
+  }
+  if (x.check) kids.push(h("p", { cls: "warn" }, "We couldn't match this to your notes, so please check it."));
+  if (showWords && x.src.length) kids.push(h("blockquote", {}, h("span", { cls: "muted" }, "Your words: "), x.src.map(s => `\u201c${s}\u201d`).join(" ")));
+  if (opened === x.id) kids.push(task ? fullTask(x) : field("Where it appears", x.section, v => { x.section = v; save(); }, { id: x.id + "sec", options: SECTIONS }), h("div", {}, removeBtn(list, x, task ? x.what : x.label || x.text)));
+  return h("li", { cls: "ritem" }, kids);
+}
+function lamps(list) {
+  return h("nav", { cls: "lamps", "aria-label": "Stops" }, list.map((s, i) => h("button", { type: "button", cls: "lamp" + (seen(s) ? " lit" : "") + (S.reviewAt === i ? " here" : ""), "aria-label": `${stopName(s)}${seen(s) ? ", checked" : ""}`, "aria-current": S.reviewAt === i ? "step" : null, onclick: () => toStop(i) }, icon(seen(s) && S.reviewAt !== i ? "check" : stopIcon(s)))),
+    h("button", { type: "button", cls: "lamp" + (S.reviewAt >= list.length ? " here" : ""), "aria-label": "Finish", "aria-current": S.reviewAt >= list.length ? "step" : null, onclick: () => toStop(list.length) }, icon("flag")));
+}
+function walk() {
+  const g = S.guide, list = stopsFor(g);
+  if (S.reviewAt === -1) S.reviewAt = sameAsApproved() ? list.length : 0;
+  S.reviewAt = Math.max(0, Math.min(S.reviewAt, list.length));
+  const s = list[S.reviewAt], left = list.filter(x => !seen(x)), n = gapCount(g);
+  const top = [h("div", { cls: "crumbs" }, h("button", { type: "button", cls: "circle", "aria-label": "Back to notes", onclick: () => go(1) }, icon("back")), h("button", { type: "button", cls: "text", onclick: () => { S.reviewMode = "all"; save(); say(""); render(true); } }, "See everything")), premadeBanner(), lamps(list)];
+  if (!s) return top.concat([homeStop(list, left, n)]);
+  const name = stopName(s), k = s.room || (s.id === "stay" ? "cat" : ""), pic = k && img(g, k, name);
+  const intro = { look: "These need your eye. The rest is nearly all in your own words.", med: "Please read this one slowly. Your own words are shown beside it.", stay: "Who, when and what they're like.", rest: "The odd things around the home.", "Emergency help": "What your sitter sees when they need help fast." }[s.id] || "Tap anything that isn't right.";
+  const photos = k ? h("details", { cls: "chg" }, h("summary", {}, pic ? "Change the photo" : "Add a photo"), h("p", { cls: "muted" }, "Photos stay in this browser. Don't show keys, codes, addresses or valuables."), photoPicker(g, k, () => { save(); })) : null;
+  if (photos) photos.ontoggle = () => {};
+  const stay = s.id === "stay" && h("li", { cls: "ritem" }, h("div", { cls: "phrs stay" }, [[g.cat, "name", "Cat's name", "cat"], [g.cat, "sleeps", "Where they sleep", "cat"], [g.stay, "sitter", "Sitter's name", "stay"], [g.stay, "dates", "Dates", "stay"]].map(([o, key, l, id]) => h("div", {}, h("span", { cls: "muted" }, l), phrase(o, key, l, { id, always: true })))));
+  const addTo = s.room || { stay: "About the cat", "Local area": "Local area", "Emergency help": "Emergency help" }[s.id];
+  const add = addTo && h("button", { type: "button", cls: "text", onclick: () => { const id = "n" + Date.now().toString(36); g.facts.push({ id, section: addTo, label: "", text: "", detail: "", src: [], check: false, gap: false, isNew: true }); editing = `ph-${id}-text`; save(); render(); refocus(`ph-${id}-text-in`); } }, "Add something here");
+  const card = h("section", { cls: "post" + (s.id === "med" ? " medp" : "") }, k ? h("div", { cls: "curve", style: "--tint:#ffe0c4" }, pic || icon(stopIcon(s)), isSample(g.photos[k]) && h("span", { cls: "cap" }, "Sample photo")) : h("div", { cls: "noshot" }, icon(stopIcon(s))),
+    h("div", { cls: "pbody" }, heading(name), h("p", { cls: "lead" }, intro), h("ul", { cls: "ritems" }, stay, s.items.map(x => reviewItem(x, s.id === "med" || s.id === "look"))), h("div", { cls: "row" }, add), photos));
+  const okBtn = h("button", { type: "button", id: "looksright" }, h("span", {}, seen(s) ? "Next stop" : s.id === "med" ? "I've checked the medicine" : "Looks right"), h("span", { cls: "go2" }, icon(seen(s) ? "arrow" : "check")));
+  okBtn.onclick = () => {
+    S.checked[s.id] = stopSig(g, s);
+    const now = stopsFor(g); let next = now.findIndex((x, i) => i > S.reviewAt && !seen(x)); if (next < 0) next = now.findIndex(x => !seen(x)); if (next < 0) next = now.length;
+    toStop(next); say(next >= now.length ? "Every stop checked." : `${name} checked.`, "vh"); const c = app.querySelector("h2"); if (c) c.focus();
+  };
+  return top.concat([card, h("section", { cls: "sendbar", "aria-label": "This stop" }, h("div", { cls: "sline" }, h("p", { cls: "muted count1" }, `Stop ${S.reviewAt + 1} of ${list.length}`), h("button", { type: "button", cls: "text", onclick: () => toStop(list.length) }, "Finish early")), okBtn)]);
+}
+function homeStop(list, left, n) {
+  const same = sameAsApproved(), cat = h("div", { cls: "cat" + (left.length ? "" : " happycat"), "aria-hidden": "true" }, catArt());
+  if (!left.length) cat.firstChild.classList.add("happy");
+  const btn = h("button", { type: "button", id: "approve", onclick: approveNow }, h("span", {}, same ? "View as sitter" : S.approved ? "Approve changes" : "Approve and view"), h("span", { cls: "go2" }, icon("arrow")));
+  return h("div", { cls: "form" }, h("section", { cls: "homest" }, cat, heading(same && left.length ? "Your guide is approved" : left.length === list.length ? "Skip the walk-round?" : left.length ? "Nearly home" : "All lights on"),
+    left.some(x => x.id === "med") && h("p", { cls: "mwarn" }, same ? "You haven't checked the medicine stop. Please read it." : "Medicine isn't checked yet. Please read it before you approve."),
+    h("p", {}, left.length ? `You haven't checked ${left.length} ${left.length === 1 ? "stop" : "stops"}. ${same ? "" : "You can still approve."}` : "You've been through every stop."),
+    left.length > 0 && h("div", { cls: "row", style: "justify-content:center" }, left.map(x => h("button", { type: "button", cls: "chipb", onclick: () => toStop(list.indexOf(x)) }, icon(stopIcon(x)), stopName(x)))),
+    h("p", {}, n ? `${n} ${n === 1 ? "detail is" : "details are"} missing. Your sitter will be told to ask you.` : "No skipped questions left. Your sitter can still ask you anything else.")),
+    h("section", { cls: "sendbar", "aria-label": "Approve your guide" }, h("div", { cls: "sline" }, h("p", { cls: same ? "ok tickline" : "" }, same && icon("check"), same ? "Approved. Your sitter sees this version." : S.approved ? "Changes not approved yet." : "Not approved yet. Your sitter sees nothing.")), btn));
+}
+function review() { return S.reviewMode === "all" ? reviewAll() : walk(); }
+function reviewAll() {
   const g = S.guide, state = h("p", {}), label = h("span", {}), btn = h("button", { type: "button", id: "approve" }, label, h("span", { cls: "go2" }, icon("arrow")));
   const upd = () => {
     const same = S.approved && JSON.stringify(S.approved) === JSON.stringify(g), n = gapCount(g);
@@ -874,7 +1030,7 @@ function review() {
   const newId = () => "n" + Date.now().toString(36);
   const add = (list, x) => { list.push(x); save(); render(); const el = document.getElementById(x.id + (x.what === undefined ? "text" : "what")); if (el) el.focus(); };
   const out = [
-    h("div", { cls: "crumbs" }, h("button", { type: "button", cls: "text", style: "display:inline-flex;align-items:center;gap:.4rem", onclick: () => go(1) }, icon("back"), "Back to notes")),
+    h("div", { cls: "crumbs" }, h("button", { type: "button", cls: "circle", "aria-label": "Back to notes", onclick: () => go(1) }, icon("back")), h("button", { type: "button", cls: "text", onclick: () => { S.reviewMode = "walk"; save(); say(""); render(true); } }, "Walk round instead")),
     premadeBanner(), heading("Check your guide"),
     h("p", {}, "Change anything that isn't right. Your sitter sees nothing until you approve it, and then only what you approved. We can spot common gaps, but we can't know everything about your home."),
     h("section", { cls: "sec" }, h("h3", {}, "The stay"), h("div", { cls: "card" }, h("div", { cls: "grid" },
@@ -966,7 +1122,7 @@ const ICON = {
   today: ["m3 17 2 2 4-4", "m3 7 2 2 4-4", "M13 6h8", "M13 12h8", "M13 18h8"],
   home: ["M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
   help: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
-  check: ["M20 6 9 17l-5-5"], plus: ["M12 5v14", "M5 12h14"], trash: ["M3 6h18", "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"], arrow: ["M5 12h14", "m12 5 7 7-7 7"], lock: ["M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 10 0v4"], pen: ["M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.320a2 2 0 0 0 .83-.497z", "m15 5 4 4"], later: ["M9 14 4 9l5-5", "M4 9h10.500a5.500 5.500 0 0 1 0 11H11"], mic: ["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 19v3"], paw: ["M9 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M16 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M18 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M9 10a5 5 0 0 1 5 5v3.500a3.500 3.500 0 0 1-6.840 1.045Q6.520 17.480 4.460 16.840A3.500 3.500 0 0 1 5.500 10Z"], next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
+  check: ["M20 6 9 17l-5-5"], plus: ["M12 5v14", "M5 12h14"], dots: ["M5 12h.01", "M12 12h.01", "M19 12h.01"], close: ["M18 6 6 18", "m6 6 12 12"], eye: ["M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7Z", "M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"], pill: ["m10.500 20.500 10-10a4.950 4.950 0 1 0-7-7l-10 10a4.950 4.950 0 1 0 7 7Z", "m8.500 8.500 7 7"], flag: ["M4 22V4", "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1"], trash: ["M3 6h18", "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"], arrow: ["M5 12h14", "m12 5 7 7-7 7"], lock: ["M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 10 0v4"], pen: ["M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.320a2 2 0 0 0 .83-.497z", "m15 5 4 4"], later: ["M9 14 4 9l5-5", "M4 9h10.500a5.500 5.500 0 0 1 0 11H11"], mic: ["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 19v3"], paw: ["M9 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M16 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M18 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0", "M9 10a5 5 0 0 1 5 5v3.500a3.500 3.500 0 0 1-6.840 1.045Q6.520 17.480 4.460 16.840A3.500 3.500 0 0 1 5.500 10Z"], next: ["m9 18 6-6-6-6"], back: ["m12 19-7-7 7-7", "M19 12H5"],
   "About the cat": ["M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z", "M8 14v.5", "M16 14v.5", "M11.25 16.25h1.5L12 17l-.75-.75Z"],
   "Local area": ["M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0", "M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
   "Kitchen": ["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"],
@@ -995,7 +1151,7 @@ const sectionName = s => s === "About the cat" ? "About " + catName() : s;
 const np = t => h("span", { cls: "np" }, t || NP);
 
 function showSitter(screen, room) { lastDone = ""; S.view = "sitter"; S.screen = screen; S.room = room || ""; save(); say("", "vh"); render(true); }
-function leaveSitter() { S.view = "owner"; S.step = 3; save(); say(""); render(true); }
+function leaveSitter() { S.view = "owner"; S.step = 3; S.reviewAt = -1; save(); say(""); render(true); }
 
 function setTick(t, on, focusId) {
   ticks()[t.id] = on; save();
