@@ -15,7 +15,7 @@
 | Reuse ("New stay") | **Not built** |
 | Sharing a guide with a sitter's own device | **Not built** |
 | Live AI | Worked in three runs, but **not tried since the latest restyle** |
-| App | On Claude, **public: anyone with the link**, set by the product owner. Shows a demo notice |
+| App | On Claude, **public: anyone with the link**, set by the product owner |
 | Product page | Public at https://javagogos.github.io/the-handover/. Its button opens the app. What signed-out visitors see has not been checked |
 | Three-person sitter check | **Not done** |
 
@@ -39,7 +39,7 @@ The aim is fewer avoidable questions, not no contact. The sitter can always see 
 
 ## 4. Main journey
 
-1. **Capture:** the owner types, pastes or dictates notes using their device's own dictation.
+1. **Capture:** the owner talks through guided questions, or types, pastes or dictates notes.
 2. **Transform:** AI sorts the notes into tasks, rooms and other sections.
 3. **Identify gaps:** AI asks up to five priority questions about two kinds of gap. **Vague:** mentioned but unclear, usually where, how much or when. **Forgotten:** never mentioned, such as what to do if the cat refuses to eat. The owner can skip any.
 4. **Review:** the owner edits and approves.
@@ -54,10 +54,12 @@ One cat, one home.
 
 | Feature | Done when |
 |---|---|
-| Capture | A block of unstructured notes can be entered. A fictional sample is one tap away |
+| Capture: talk it through | A guide asks seven questions, one at a time, and reads them aloud where possible. The owner answers out loud or by typing, and can skip. AI may ask one follow-up when an answer is unclear. The owner checks and edits the result before it is organised. The app's questions are marked "Asked:" and never count as the owner's words |
+| Capture: write | A block of unstructured notes can be entered or pasted. A fictional sample is one tap away |
+| Loading | While AI works, an optional 8-bit mini game lets the owner steer Milo after a mouse, by tapping or with the arrow keys. It shows real seconds, never a made-up percentage, and can be stopped. When the guide is ready it moves on by itself, unless the owner is still playing and chooses to continue. With reduced motion, nothing moves until the owner starts it |
 | AI organising | Every fact comes from the notes or the owner's answers. Anything unclear becomes a question, not a guess |
 | Gap questions | At most five, most important first, aiming for three vague and two forgotten. The AI can adjust the mix to suit the notes. Each has a category label and can be answered or skipped |
-| Review | Text can be edited, and AI output is not shown to the sitter until approved |
+| Review | Approve and View as sitter stay in reach. Text can be edited, and AI output is not shown to the sitter until approved |
 | Photos | The sample guide uses seven Unsplash photos, labelled as samples and credited. The owner can add, replace or remove a photo of the cat and each room in review. Photos are shrunk, stay in that browser, are not sent to Claude and reach the sitter view only after approval. A reminder says not to show keys, codes, addresses or valuables |
 | New stay (not built) | Dates, sitter name, trip contacts and ticks are cleared. Cat and home facts remain |
 
@@ -65,6 +67,7 @@ One cat, one home.
 
 | Feature | Done when |
 |---|---|
+| Swipe cards | Tasks are a stack of photo cards. Swipe right for done, left for later, or use the Details, Later and Done buttons. Tapping a card opens a full view with every detail and what to know about that room. There is an undo. A task with unclear days is never in the stack |
 | Today's checklist | One clear next task is the first thing shown, then the full list in time order. Each task says what, how much, when and where, if provided. One job per tick |
 | Daily reset | Ticks apply to one day and start fresh the next |
 | Room tiles | Below the routine and at "Good to know". Six places, each opening to what is there. The next task's room is outlined and says "Next task". A task with no known room says so |
@@ -79,13 +82,14 @@ One cat, one home.
 ## 6. Left out
 
 - Sharing links. "View as sitter" stands in, so this release **cannot show that sharing works**
-- Search, AI question and answer, in-app voice and video
+- Search, AI question and answer, and video
 - 3D and floor plans. Owners can upload photos, but this exercise uses only fictional or public ones
 - Other pets, several homes, accounts, reminders and live updates to the owner
 
 ## 7. How it runs
 
 - A Claude-hosted page, public to anyone with the link, with live AI and no exposed key.
+- Voice input and reading aloud are documented for Chrome-like browsers, and for people in the app owner's organisation. They are not offered in Safari, Firefox, the Claude mobile apps or to outside visitors, who type instead. Not yet tried for real.
 - The person using the AI needs a Claude account and uses their own allowance. Testers use the product owner's device.
 - If live AI fails or is unavailable, the app offers a button to a pre-made sample, which is clearly labelled as one.
 - Drafts, ticks and photos are kept in the browser used. They survive a reload there, but do not appear on another device, can be lost if browser data is cleared, and are not shared by sharing the app.
@@ -116,7 +120,7 @@ The targets are:
 - Animation is short, never blocks a tap, and turns off for reduced motion
 - Screen readers are told the next task and when the day is finished
 
-**Style:** pale grey background, white rounded cards, serif headings, pastel icon circles and a black bottom bar, with violet actions and peach accents. Light only. This replaces the earlier linen and forest style. Nothing is shown that the guide does not hold: no charts, weights, streaks, shop or AI tips.
+**Style:** warm cream background, big rounded photo cards with a curved edge, rounded modern type, coral actions, green titles and a floating plum bar. Light only. This replaces the earlier linen and violet styles. Nothing is shown that the guide does not hold: no charts, weights, streaks, shop or AI tips.
 
 ## 10. Testing success
 
@@ -177,6 +181,6 @@ Steps 1 to 7 total about 3 hours 5 minutes, and New stay brings it to about 3 ho
 - Does live AI work on the hosted page? **Yes, confirmed by the first run.**
 - Where are drafts and ticks saved? **In the browser used. See section 7.**
 - Should the app always ask for a backup contact, so it does not depend on the AI? **Open.**
-- Should the app itself say it is a demo, for made-up details only? **Yes. A notice now sits above the notes box.**
+- Should the app itself say it is a demo, for made-up details only? **It did, and the product owner then asked for it to be removed.**
 - Should the app be made public? **Yes. Done by the product owner.**
 - Should sitters be able to suggest changes for the next guide? **Open, for later.**
